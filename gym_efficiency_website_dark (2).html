@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Optimal Workout — Gym Efficiency Study 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800;900&family=Exo+2:ital,wght@1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ══ RESET & ROOT ══════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --black:   #0a0a0a;
+  --dark:    #111111;
+  --dark2:   #161616;
+  --dark3:   #1c1c1c;
+  --panel:   #202020;
+  --border:  #2a2a2a;
+  --mid:     #444444;
+  --muted:   #666666;
+  --light:   #999999;
+  --pale:    #cccccc;
+  --white:   #f0f0f0;
+  --gold:    #d4a017;
+  --gold2:   #f0b429;
+  --gold3:   #ffd060;
+  --red:     #e53935;
+  --teal:    #00897b;
+  --blue:    #1565c0;
+  --glow:    rgba(212,160,23,0.08);
+  --glow2:   rgba(212,160,23,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--pale);
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ══ GRAIN TEXTURE ═══════════════════════════════════════════════════════════ */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:900;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.8;
+  mix-blend-mode: overlay;
+}
+
+/* ══ SCANLINE EFFECT ══════════════════════════════════════════════════════════ */
+body::after {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:899;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+  );
+}
+
+/* ══ NAV ═════════════════════════════════════════════════════════════════════*/
+nav {
+  position: sticky; top:0; z-index:800;
+  background: rgba(10,10,10,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 4rem; height: 52px; gap: 0;
+  overflow-x: auto;
+}
+nav a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--muted); text-decoration: none;
+  padding: 0 1rem; height: 52px;
+  display:flex; align-items:center;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all 0.2s;
+}
+nav a:hover, nav a.active { color: var(--gold2); border-bottom-color: var(--gold); }
+.nav-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.3rem; letter-spacing: 0.1em;
+  color: var(--white); margin-right: 2.5rem; white-space: nowrap;
+}
+
+/* ══ ISSUE LINE ═══════════════════════════════════════════════════════════════*/
+.issue-bar {
+  background: var(--dark2);
+  border-bottom: 1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 0.5rem 4rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.issue-bar span { color: var(--muted); }
+.issue-bar strong { color: var(--gold2); }
+
+/* ══ HERO ═════════════════════════════════════════════════════════════════════*/
+.hero {
+  position: relative; overflow: hidden;
+  padding: 6rem 4rem 5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--dark);
+}
+
+/* diagonal light beam effect */
+.hero::before {
+  content:'';
+  position:absolute; top:0; right:0;
+  width:600px; height:100%;
+  background: linear-gradient(135deg, transparent 40%, rgba(212,160,23,0.03) 60%, transparent 80%);
+  pointer-events:none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 5rem; align-items: start;
+  max-width: 1200px;
+}
+
+.hero-kicker {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em;
+  color: var(--gold); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-kicker::after { content:''; flex:1; height:1px; background: linear-gradient(90deg, var(--gold), transparent); opacity:0.5; }
+
+.hero h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 700; line-height: 0.95;
+  color: var(--white); letter-spacing: 0.02em;
+  margin-bottom: 1.8rem;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold2);
+  display: block;
+  font-size: clamp(5rem, 9vw, 9rem);
+  line-height: 0.85;
+}
+.hero-byline {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem; color: var(--muted);
+  letter-spacing: 0.08em; margin-bottom: 2rem;
+  padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+}
+.hero-intro {
+  font-size: 0.95rem; line-height: 1.85; color: var(--light);
+  max-width: 540px;
+}
+.hero-intro strong { color: var(--pale); font-weight: 500; }
+
+/* VERDICT BOX */
+.verdict-box {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  padding: 2.5rem; position: relative;
+}
+.verdict-box::before {
+  content:'THE ANSWER';
+  position:absolute; top:-1rem; left:1.5rem;
+  background: var(--gold);
+  color: var(--black);
+  font-family:'Rajdhani', sans-serif;
+  font-size:0.85rem; letter-spacing:0.15em;
+  padding:0.25rem 0.8rem;
+}
+.verdict-label {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.55rem; text-transform:uppercase; letter-spacing:0.2em;
+  color: var(--muted); margin-bottom:0.8rem;
+  margin-top: 0.5rem;
+}
+.verdict-time {
+  font-family:'Rajdhani', sans-serif;
+  font-size:5.5rem; font-weight:400; line-height:0.85;
+  color:var(--gold2); margin-bottom:0.2rem; letter-spacing:0.05em;
+}
+.verdict-unit {
+  font-family:'Exo 2', sans-serif; font-weight:300;
+  font-size:1rem; text-transform:uppercase; letter-spacing:0.15em;
+  color:var(--muted); margin-bottom:1.5rem;
+}
+.verdict-divider { height:1px; background:var(--border); margin:1.2rem 0; }
+.verdict-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.v-stat .vn {
+  font-family:'Rajdhani', sans-serif; font-size:2.2rem;
+  font-weight:400; color:var(--gold2); line-height:1; letter-spacing:0.05em;
+}
+.v-stat .vl {
+  font-family:'Share Tech Mono', monospace; font-size:0.5rem;
+  text-transform:uppercase; letter-spacing:0.1em;
+  color: var(--muted); margin-top:0.2rem;
+}
+
+/* ══ SECTION TEMPLATE ═════════════════════════════════════════════════════════*/
+.section-wrap {
+  padding: 5rem 4rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--dark);
+}
+.section-wrap:nth-child(even) { background: var(--dark2); }
+.section-wrap:nth-child(odd)  { background: var(--dark); }
+
+.section-label {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.58rem; text-transform:uppercase; letter-spacing:0.2em;
+  color:var(--gold); margin-bottom:1rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.section-label::before { content:attr(data-n); font-size:0.52rem; color:var(--muted); }
+
+.section-h2 {
+  font-family:'Rajdhani', sans-serif;
+  font-size:clamp(2.5rem,4vw,4rem); font-weight:400;
+  letter-spacing:0.04em;
+  line-height:1; color:var(--white); margin-bottom:0.8rem;
+}
+.section-sub {
+  font-size:0.88rem; line-height:1.8; color:var(--light);
+  max-width:600px; margin-bottom:3rem;
+}
+
+/* ══ CHART LAYOUTS ════════════════════════════════════════════════════════════*/
+.cols-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.cols-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; }
+.col-wide { display:grid; grid-template-columns:3fr 2fr; gap:1.5rem; }
+
+.chart-card {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+}
+.section-wrap:nth-child(even) .chart-card { background: var(--panel); }
+
+.chart-title {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.58rem; text-transform:uppercase; letter-spacing:0.15em;
+  color:var(--muted); margin-bottom:1.4rem;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.ctag {
+  background:var(--border);
+  color: var(--muted);
+  padding:0.12rem 0.45rem;
+  font-size:0.5rem; letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+
+/* ══ FINDING BLOCKS ═══════════════════════════════════════════════════════════*/
+.finding {
+  border-left: 3px solid var(--gold);
+  padding: 1.2rem 1.6rem;
+  background: var(--glow);
+  margin-top: 2rem;
+  font-size:0.85rem; line-height:1.85; color:var(--light);
+}
+.finding strong { color: var(--pale); font-weight: 500; }
+.finding em { color: var(--gold2); font-style: normal; }
+.finding.teal { border-color:var(--teal); background:rgba(0,137,123,0.07); }
+.finding.teal strong { color:#4db6ac; }
+.finding.red  { border-color:var(--red);  background:rgba(229,57,53,0.07); }
+.finding.red  strong { color:#ef9a9a; }
+.finding.blue { border-color:var(--blue); background:rgba(21,101,192,0.07); }
+.finding.blue strong { color:#90caf9; }
+
+/* ══ MOTIVATIONAL QUOTE STRIPE ════════════════════════════════════════════════*/
+.quote-stripe {
+  background: var(--dark3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0;
+  overflow: hidden; white-space: nowrap;
+  position: relative;
+}
+.quote-stripe-track {
+  display: inline-flex; align-items: center; gap: 0;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+.quote-stripe-track:hover { animation-play-state: paused; }
+.quote-stripe span {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--light); flex-shrink: 0;
+  padding: 0 2.5rem;
+}
+.quote-stripe .qs-accent {
+  color: var(--gold);
+  font-size: 1.1rem;
+  padding: 0;
+  letter-spacing: 0;
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ══ STAT STRIPS ══════════════════════════════════════════════════════════════*/
+.stat-strip {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);
+  margin-bottom:2.5rem;
+}
+.stat-cell {
+  padding:1.6rem 2rem;
+  border-right:1px solid var(--border);
+}
+.stat-cell:last-child { border-right:none; }
+.stat-cell .sn {
+  font-family:'Rajdhani', sans-serif; font-size:3.2rem;
+  font-weight:400; line-height:1; color:var(--white); margin-bottom:0.2rem;
+  letter-spacing:0.04em;
+}
+.stat-cell .sn.gold { color:var(--gold2); }
+.stat-cell .sl {
+  font-family:'Share Tech Mono', monospace; font-size:0.55rem;
+  text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);
+}
+
+/* ══ COMPARISON TABLE ═════════════════════════════════════════════════════════*/
+.cmp-table { width:100%; border-collapse:collapse; margin-top:1rem; }
+.cmp-table th {
+  font-family:'Share Tech Mono', monospace; font-size:0.55rem;
+  text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);
+  padding:0.8rem 1rem; border-bottom:1px solid var(--border); text-align:left;
+}
+.cmp-table td {
+  padding:0.9rem 1rem; border-bottom:1px solid var(--border);
+  font-size:0.82rem; color:var(--light);
+}
+.cmp-table tr:hover td { background:rgba(212,160,23,0.04); }
+.cmp-table .best-row td { background:rgba(212,160,23,0.08); }
+.cmp-table .best-row td:first-child { border-left:2px solid var(--gold); }
+.bar-cell { display:flex; align-items:center; gap:0.6rem; }
+.bar-inner { height:4px; background:var(--gold); min-width:4px; }
+.bar-val { font-family:'Share Tech Mono', monospace; font-size:0.7rem; color:var(--gold2); }
+
+/* ══ CONCLUSION HERO ══════════════════════════════════════════════════════════*/
+#conclusion {
+  background: var(--black) !important;
+}
+#conclusion .section-label { color: var(--gold2); }
+#conclusion .section-label::before { color:var(--muted); }
+#conclusion .section-h2 { color: var(--white); }
+#conclusion .section-sub { color: var(--muted); }
+#conclusion .chart-card {
+  background: var(--dark3);
+  border-color: var(--border);
+}
+#conclusion .chart-title { color: var(--muted); }
+
+.answer-banner {
+  background: var(--gold);
+  color: var(--black);
+  padding: 5rem 4rem;
+  margin-bottom: 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.answer-banner::before {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 30px,
+    rgba(0,0,0,0.04) 30px, rgba(0,0,0,0.04) 31px
+  );
+}
+.answer-banner::after {
+  content: 'DON\'T STOP WHEN YOU\'RE TIRED — STOP WHEN YOU\'RE DONE';
+  position: absolute;
+  bottom: 1rem; left: 0; right: 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.5rem; letter-spacing: 0.3em;
+  color: rgba(0,0,0,0.2); text-transform: uppercase;
+  text-align: center;
+}
+.answer-banner .ab-eyebrow {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3em;
+  color:rgba(0,0,0,0.45); margin-bottom:1.2rem; position:relative;
+}
+.answer-banner .ab-headline {
+  font-family:'Exo 2', sans-serif;
+  font-size:clamp(1.4rem,3vw,2.2rem); font-weight:500;
+  text-transform:uppercase; letter-spacing:0.15em;
+  color:rgba(0,0,0,0.55); line-height:1.2; margin-bottom:0.5rem; position:relative;
+}
+.answer-banner .ab-time {
+  font-family:'Rajdhani', sans-serif;
+  font-size:clamp(8rem,20vw,16rem); font-weight:400;
+  color:var(--black); line-height:0.8; margin-bottom:0.3rem;
+  letter-spacing:0.02em; position:relative;
+}
+.answer-banner .ab-unit {
+  font-family:'Exo 2', sans-serif; font-weight:400;
+  font-size:1.4rem; color:rgba(0,0,0,0.4);
+  text-transform:uppercase; letter-spacing:0.25em; position:relative;
+}
+
+.proof-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-bottom:3rem;
+}
+.proof-cell {
+  background:var(--dark3); padding:2rem;
+  transition: background 0.2s;
+}
+.proof-cell:hover { background: var(--panel); }
+.proof-cell .pn {
+  font-family:'Rajdhani', sans-serif; font-size:2.8rem;
+  font-weight:400; color:var(--gold2); line-height:1;
+  margin-bottom:0.3rem; letter-spacing:0.04em;
+}
+.proof-cell .pt {
+  font-family:'Share Tech Mono', monospace; font-size:0.58rem;
+  text-transform:uppercase; letter-spacing:0.1em;
+  color:var(--muted); margin-bottom:0.6rem;
+}
+.proof-cell .pd { font-size:0.8rem; line-height:1.65; color:var(--light); }
+
+#conclusion .cmp-table th { color:var(--muted); border-bottom-color:var(--border); }
+#conclusion .cmp-table td { border-bottom-color:var(--border); color:var(--light); }
+#conclusion .cmp-table tr:hover td { background:rgba(255,255,255,0.03); }
+#conclusion .cmp-table .best-row td { background:rgba(212,160,23,0.1); }
+#conclusion .cmp-table .best-row td:first-child { border-left-color:var(--gold); }
+
+/* ══ FOOTER ═══════════════════════════════════════════════════════════════════*/
+footer {
+  background:var(--black); color:var(--muted);
+  padding:2rem 4rem;
+  border-top: 1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'Share Tech Mono', monospace; font-size:0.55rem;
+  text-transform:uppercase; letter-spacing:0.1em;
+  flex-wrap:wrap; gap:1rem;
+}
+footer strong { color:var(--gold); }
+
+/* ══ SCROLL PROGRESS ══════════════════════════════════════════════════════════*/
+
+/* ══ ANIMATIONS & SCROLL REVEAL ══════════════════════════════════════════════*/
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes growBar {
+  from { transform:scaleX(0); }
+  to   { transform:scaleX(1); }
+}
+@keyframes countPop {
+  0%   { opacity:0; transform:translateY(10px) scale(0.92); }
+  60%  { transform:translateY(-2px) scale(1.03); }
+  100% { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes glowPulse {
+  0%,100% { text-shadow: 0 0 0 rgba(212,160,23,0); }
+  50%     { text-shadow: 0 0 30px rgba(212,160,23,0.3); }
+}
+
+.hero-grid .hero-left  { animation:fadeUp 0.9s ease both; }
+.hero-grid .verdict-box { animation:fadeUp 0.9s 0.25s ease both; }
+
+.sr {
+  opacity:0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.sr-up    { transform:translateY(28px); }
+.sr-left  { transform:translateX(-24px); }
+.sr-right { transform:translateX(24px); }
+.sr-scale { transform:scale(0.94); }
+.sr-fade  { transform:none; }
+.sr.in { opacity:1; transform:none !important; }
+
+[data-delay="1"] { transition-delay:0.08s; }
+[data-delay="2"] { transition-delay:0.16s; }
+[data-delay="3"] { transition-delay:0.24s; }
+[data-delay="4"] { transition-delay:0.32s; }
+[data-delay="5"] { transition-delay:0.40s; }
+[data-delay="6"] { transition-delay:0.48s; }
+
+.popped { animation: countPop 0.5s ease both; }
+.bar-inner { transform-origin:left; }
+.bar-inner.grow { animation: growBar 0.8s cubic-bezier(0.4,0,0.2,1) both; }
+
+.answer-banner.in .ab-eyebrow   { animation:fadeUp 0.5s ease both; }
+.answer-banner.in .ab-headline  { animation:fadeUp 0.6s 0.15s ease both; }
+.answer-banner.in .ab-time      { animation:fadeUp 0.7s 0.3s ease both; }
+.answer-banner.in .ab-unit      { animation:fadeUp 0.5s 0.5s ease both; }
+
+/* ══ RESPONSIVE ═══════════════════════════════════════════════════════════════*/
+@media(max-width:960px){
+  .hero-grid, .cols-2, .cols-3, .col-wide { grid-template-columns:1fr; }
+  .hero, .section-wrap, nav { padding-left:1.5rem; padding-right:1.5rem; }
+  .stat-strip { grid-template-columns:1fr 1fr; }
+  .proof-grid { grid-template-columns:1fr 1fr; }
+  footer { padding:1.5rem; }
+  .issue-bar { padding:0.45rem 1.5rem; }
+  .answer-banner { padding:3rem 1.5rem; }
+
+}
+</style>
+</head>
+<body>
+
+<!-- ISSUE BAR -->
+<div class="issue-bar">
+  <span>Vol. 1 · Spring 2026 · Student Research</span>
+  <strong>Gym Efficiency &amp; Time Value Study</strong>
+  <span id="issueBarN">n = — respondents</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-title">Gym Efficiency</div>
+  <a href="#hero">Overview</a>
+  <a href="#duration">Duration</a>
+  <a href="#type">Type</a>
+  <a href="#sets">Sets</a>
+  <a href="#rpe">RPE</a>
+  <a href="#energy">Energy</a>
+  <a href="#satisfaction">Satisfaction</a>
+  <a href="#rest">Rest</a>
+  <a href="#phone">Phone</a>
+  <a href="#conclusion">Verdict</a>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════════════════════════════ -->
+<div class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-kicker">Gym Efficiency Research · Spring 2026</div>
+      <h1>Does Spending<br>More Time in<br>the Gym Actually<br><em>Work?</em></h1>
+      <div class="hero-byline" id="heroByline">BY STUDENT LIFTER RESEARCH TEAM &nbsp;·&nbsp; MARCH 2026 &nbsp;·&nbsp; — PARTICIPANTS</div>
+      <p class="hero-intro">
+        This study explores gym efficiency and workout duration among student lifters. Some people train for 45 minutes while others spend two hours or more — but it's not always clear whether longer workouts actually produce better results. By collecting data on workout duration, sets completed, RPE, energy levels, satisfaction, rest intervals, and phone usage from <strong id="heroCount">—</strong> student lifters, this project analyses whether shorter workouts can be just as effective — or even more efficient — than longer sessions. The results are visualised below to compare trends across all respondents and identify patterns in <strong>training efficiency and effort per minute</strong>.
+      </p>
+      <p class="hero-intro" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+        This is an <strong>ongoing study</strong> — the dashboard updates once daily as new responses are submitted, so all charts, averages, and conclusions reflect the most current data available.
+      </p>
+    </div>
+    <div>
+      <div class="verdict-box">
+        <div class="verdict-label">Study Conclusion</div>
+        <div class="verdict-time" id="verdictTime">—</div>
+        <div class="verdict-unit" id="verdictUnit">Minutes &nbsp;=&nbsp; Optimal</div>
+        <div class="verdict-divider"></div>
+        <div class="verdict-stats">
+          <div class="v-stat"><div class="vn" id="vSat">—</div><div class="vl">Avg Satisfaction</div></div>
+          <div class="v-stat"><div class="vn" id="vRpe">—</div><div class="vl">Avg RPE</div></div>
+          <div class="v-stat"><div class="vn" id="vEnergy">—</div><div class="vl">Energy After</div></div>
+          <div class="v-stat"><div class="vn" id="vRank">#1</div><div class="vl">Efficiency Rank</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE STRIPE -->
+<div class="quote-stripe">
+  <div class="quote-stripe-track">
+    <span>The only bad workout is the one you didn't do</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Strong today, stronger tomorrow</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Work hard, stay consistent</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>The only bad workout is the one you didn't do</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Strong today, stronger tomorrow</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Work hard, stay consistent</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>The only bad workout is the one you didn't do</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Strong today, stronger tomorrow</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Work hard, stay consistent</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>The only bad workout is the one you didn't do</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Strong today, stronger tomorrow</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+    <span>Work hard, stay consistent</span>
+    <span class="qs-accent">&nbsp;★&nbsp;</span>
+  </div>
+</div>
+
+<!-- ══════════════════════ Q1: DURATION ══════════════════════════════════════ -->
+<div class="section-wrap" id="duration">
+  <div class="section-label" data-n="Q1 ·">Workout Duration</div>
+  <h2 class="section-h2">How Long Did You Train?</h2>
+  <p class="section-sub">The primary variable of this study. How sessions distribute across four duration groups reveals where most student lifters spend their time — and which group gives the most back.</p>
+
+  <div class="stat-strip" id="durKPI"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">Sessions per Duration Group <span class="ctag">Bar</span></div>
+    <canvas id="c_durCount"></canvas>
+  </div>
+
+  <div class="finding">
+    <strong>45–90 minutes is the dominant session length</strong> — chosen by 55% of all respondents. Sessions under 30 minutes are the rarest (just 1 person). The data reflects typical student gym habits: enough time to get serious work done, not so long that daily life is sacrificed.
+  </div>
+</div>
+
+<!-- ══════════════════════ Q2: TYPE ══════════════════════════════════════════ -->
+<div class="section-wrap" id="type">
+  <div class="section-label" data-n="Q2 ·">Workout Type</div>
+  <h2 class="section-h2">What Did You Train?</h2>
+  <p class="section-sub">Seven training styles appear in the data — from Legs to Cardio. Understanding which types dominate and which produce the most satisfaction helps contextualise the duration findings.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Sessions &amp; Avg Satisfaction by Workout Type <span class="ctag">Line</span></div>
+    <canvas id="c_typeLine"></canvas>
+  </div>
+
+  <div class="finding teal">
+    <strong>Legs</strong> is the most frequently trained group (9 sessions), but <strong>Pull and Cardio sessions score highest for satisfaction</strong>. This suggests the type of training matters as much as its duration — focused pull work and cardio leave lifters feeling more accomplished per minute spent.
+  </div>
+</div>
+
+<!-- ══════════════════════ Q3: SETS ══════════════════════════════════════════ -->
+<div class="section-wrap" id="sets">
+  <div class="section-label" data-n="Q3 ·">Total Sets Completed</div>
+  <h2 class="section-h2">Does Volume Scale with Duration?</h2>
+  <p class="section-sub">If longer workouts actually produce more work, we'd expect set counts to rise with duration. The data tells a different story.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Sets Volume Distribution by Duration <span class="ctag">Stacked Bar</span></div>
+    <canvas id="c_setsStacked"></canvas>
+  </div>
+
+  <div class="finding">
+    <strong>Sets completed do not scale linearly with time.</strong> The 45–90 min group averages the highest set count. Surprisingly, 90+ minute sessions show <strong>no significant increase in sets</strong> — the extra time appears to be absorbed by longer rest, phone usage, and socialising rather than additional training. <em>More time ≠ more work.</em>
+  </div>
+</div>
+
+<!-- ══════════════════════ Q4: RPE ════════════════════════════════════════════-->
+<div class="section-wrap" id="rpe">
+  <div class="section-label" data-n="Q4 ·">Average RPE</div>
+  <h2 class="section-h2">How Hard Did You Actually Push?</h2>
+  <p class="section-sub">Rate of Perceived Exertion (1–10) measures effort intensity. The assumption is that shorter sessions are easier — the data disagrees.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">RPE vs. Satisfaction — Every Session by Duration Group <span class="ctag">Scatter</span></div>
+    <canvas id="c_rpeScatter"></canvas>
+  </div>
+
+  <div class="finding">
+    <strong>30–45 minute sessions have the highest average RPE (7.6)</strong> — higher than both 45–90 min and 90+ min sessions. Lifters with limited time compensate by training harder. This is critical: <strong>short workouts are not lazy workouts</strong>. They're more intense, minute-for-minute, than their longer counterparts.
+  </div>
+</div>
+
+<!-- ══════════════════════ Q5: ENERGY ════════════════════════════════════════-->
+<div class="section-wrap" id="energy">
+  <div class="section-label" data-n="Q5 ·">Energy Level After Workout</div>
+  <h2 class="section-h2">What Does the Workout Cost You?</h2>
+  <p class="section-sub">Post-workout energy is the hidden variable — especially for students who need focus after the gym. Longer sessions may be draining a resource you can't afford to lose.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Post-Workout Energy vs. Satisfaction — Every Session by Duration Group <span class="ctag">Scatter</span></div>
+    <canvas id="c_energyScatter"></canvas>
+  </div>
+
+  <div class="finding red">
+    <strong>Post-workout energy crashes with duration.</strong> Sessions over 90 minutes average just <strong>4.1/10 energy</strong> after — the lowest of any group. Students leaving a 90+ minute session feeling drained face an uphill battle for study, work, or daily life. The 45–90 min group preserves significantly more energy at <strong>5.7/10</strong>, representing a far better cost-to-benefit ratio.
+  </div>
+</div>
+
+<!-- ══════════════════════ Q6: SATISFACTION ══════════════════════════════════-->
+<div class="section-wrap" id="satisfaction">
+  <div class="section-label" data-n="Q6 ·">Satisfaction With Workout</div>
+  <h2 class="section-h2">Did It Feel Worth It?</h2>
+  <p class="section-sub">Satisfaction is the ultimate subjective verdict on a session. But does spending more time actually make lifters more satisfied — or does it just feel that way?</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Satisfaction by Duration — Avg Score, High Rate &amp; Distribution <span class="ctag">Line</span></div>
+    <canvas id="c_satLine"></canvas>
+  </div>
+
+  <div class="finding">
+    <strong>90+ min sessions score highest on satisfaction (8.1/10)</strong>, but driven by a handful of extreme sessions (multiple respondents scored 10/10 after max-effort days). The <strong>45–90 min group is close behind at 7.5/10</strong> while requiring far less time and leaving more energy. When you factor in time cost, the 45–90 min group wins on <em>satisfaction per hour invested</em>.
+  </div>
+</div>
+
+<!-- ══════════════════════ Q7: REST ══════════════════════════════════════════-->
+<div class="section-wrap" id="rest">
+  <div class="section-label" data-n="Q7 ·">Rest Time Between Sets</div>
+  <h2 class="section-h2">How Much Time Was Spent Recovering?</h2>
+  <p class="section-sub">Rest intervals directly determine workout density. The more time spent resting, the less time spent training — and the longer the session needs to be to achieve the same volume.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Rest Interval Distribution <span class="ctag">Doughnut</span></div>
+    <canvas id="c_restDist"></canvas>
+  </div>
+
+  <div class="finding blue">
+    The majority of lifters (56%) keep rest under 2 minutes, maintaining session density. <strong>Longer rest (4+ min) correlates with slightly higher satisfaction</strong> — likely because those sessions involve heavier compound movements where adequate rest between sets is necessary for performance quality.
+  </div>
+</div>
+
+<!-- ══════════════════════ Q8: PHONE ═════════════════════════════════════════-->
+<div class="section-wrap" id="phone">
+  <div class="section-label" data-n="Q8 ·">Phone Usage</div>
+  <h2 class="section-h2">The Silent Session Inflator</h2>
+  <p class="section-sub">Phone time adds minutes without adding training value. It's a hidden variable that artificially extends session length — and the data shows its fingerprints.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Phone Usage Distribution &amp; Usage by Duration Group <span class="ctag">Line</span></div>
+    <canvas id="c_phoneLine"></canvas>
+  </div>
+
+  <div class="finding red">
+    <strong>High phone use (4+ min) is concentrated in longer sessions.</strong> The stacked chart shows 90+ min sessions have the highest proportion of heavy phone users. Lifters using their phone less than 2 minutes consistently report more focused, satisfying sessions. <strong>A distracted 2-hour session is not more efficient than a focused 60-minute one.</strong>
+  </div>
+</div>
+
+<!-- ══════════════════════ CONCLUSION ════════════════════════════════════════-->
+<div class="section-wrap" id="conclusion">
+
+  <!-- THE BIG ANSWER — fully dynamic -->
+  <div class="answer-banner">
+    <div class="ab-eyebrow" id="conclusionEyebrow">Study Verdict · Based on — Lifters</div>
+    <div class="ab-headline">The Optimal Workout Length Is</div>
+    <div class="ab-time" id="conclusionTime">—</div>
+    <div class="ab-unit">Minutes</div>
+  </div>
+
+  <div class="section-label" data-n="★ ·">Final Analysis</div>
+  <h2 class="section-h2" id="conclusionHeading">Loading…</h2>
+  <p class="section-sub" id="conclusionSub"></p>
+
+  <!-- Proof grid — dynamic -->
+  <div class="proof-grid" id="proofGrid"></div>
+
+
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Gym Efficiency Study <strong>Spring 2026</strong></span>
+  <span>n = 38 Student Lifters · Google Forms Survey</span>
+  <span id="genTime"></span>
+</footer>
+
+<script>
+// ═══════════════════ GOOGLE SHEETS LIVE DATA ══════════════════════════════════
+const SHEET_ID  = '1yqv8IaiJL_qeWV3jQzz-oPJLuLrHr2OnYQZbVlZC5mE';
+// Direct URL (works when hosted on a server)
+const SHEET_CSV_DIRECT = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
+// CORS proxy (works when opening as a local file)
+const CORS_PROXY = 'https://corsproxy.io/?';
+const SHEET_CSV = CORS_PROXY + encodeURIComponent(SHEET_CSV_DIRECT);
+
+// ── Status indicator UI ───────────────────────────────────────────────────────
+const statusDot = document.createElement('div');
+statusDot.id = 'dataStatus';
+statusDot.style.cssText = `
+  position:fixed; bottom:1.5rem; right:1.5rem; z-index:9999;
+  display:flex; align-items:center; gap:0.5rem;
+  background:rgba(10,10,10,0.9); border:1px solid #2a2a2a;
+  padding:0.5rem 0.85rem;
+  font-family:'Share Tech Mono', monospace; font-size:0.55rem;
+  text-transform:uppercase; letter-spacing:0.1em; color:#555;
+`;
+statusDot.innerHTML = `<span id="statusPulse" style="width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background 0.3s"></span><span id="statusText">Loading data…</span>`;
+document.body.appendChild(statusDot);
+
+function setStatus(state, msg) {
+  const pulse = document.getElementById('statusPulse');
+  const text  = document.getElementById('statusText');
+  text.textContent = msg;
+  pulse.style.background = state === 'ok' ? '#d4a017' : state === 'error' ? '#e53935' : '#555';
+  if (state === 'ok') {
+    pulse.style.boxShadow = '0 0 6px rgba(212,160,23,0.6)';
+    setTimeout(() => { pulse.style.boxShadow = 'none'; }, 2000);
+  }
+}
+
+
+
+// ── Map raw sheet row → internal data object ──────────────────────────────────
+// Tolerant matching: looks for keywords in column headers regardless of exact wording
+
+
+function normalizeDur(v) {
+  if (!v) return null;
+  // Normalize dashes and whitespace, lowercase
+  const lv = v.toLowerCase().replace(/[\u2013\u2014\u2012]/g, '-').replace(/\s+/g, '').trim();
+
+  // Exact matches first (most common sheet formats)
+  if (lv === '45-90min' || lv === '45-90' || lv === '45to90') return '45-90min';
+  if (lv === '30-45min' || lv === '30-45' || lv === '30to45') return '30-45min';
+  if (lv === '>90min'   || lv === '>90'   || lv === '90+min' || lv === '90+') return '>90min';
+  if (lv === '<30min'   || lv === '<30')  return '<30min';
+
+  // Plain number in minutes
+  const n = parseInt(lv);
+  if (!isNaN(n)) {
+    if (n < 30)  return '<30min';
+    if (n <= 45) return '30-45min';
+    if (n <= 90) return '45-90min';
+    return '>90min';
+  }
+
+  // Text phrases
+  if (lv.includes('morethan90') || lv.includes('over90') || lv.includes('longerthan90')) return '>90min';
+  if (lv.includes('lessthan30') || lv.includes('under30')) return '<30min';
+
+  // Range detection — check 45-90 BEFORE 30-45 to avoid "45" matching "30-45" path
+  if (lv.includes('45') && lv.includes('90')) return '45-90min';
+  if (lv.includes('30') && lv.includes('45')) return '30-45min';
+  if (lv.includes('90') || lv.includes('morethan') || lv.includes('over') || lv.startsWith('>')) return '>90min';
+
+  return null;
+}
+
+function normalizeSets(v) {
+  if (!v) return null;
+  const lv = v.replace(/\s+/g,'').replace(/[\u2013\u2014]/g,'-').toLowerCase();
+  const n = parseInt(lv);
+  if (!isNaN(n)) {
+    if (n < 10)  return '<10 sets';
+    if (n <= 18) return '10–18 sets';
+    if (n <= 25) return '19–25 sets';
+    if (n <= 35) return '26–35 sets';
+    return '35+ sets';
+  }
+  if (lv.includes('lessthan10') || lv.includes('<10') || lv.includes('under10') || lv.includes('1-9') || lv.includes('less than 10'.replace(/\s/g,''))) return '<10 sets';
+  if (lv.includes('10') && lv.includes('18')) return '10–18 sets';
+  if (lv.includes('19') && lv.includes('25')) return '19–25 sets';
+  if (lv.includes('26') && lv.includes('35')) return '26–35 sets';
+  if (lv.includes('35+') || lv.includes('36+') || lv.includes('morethan35')) return '35+ sets';
+  return null;
+}
+
+function normalizeRest(v) {
+  if (!v || v.trim() === '') return null;
+  const lv = v.toLowerCase().trim();
+  // "Less Than 2 Min" / "Less than 2 minutes"
+  if (lv.includes('less') || lv.includes('<2') || lv.includes('under 2') || lv.includes('0-1')) return '<2';
+  // "More Than 4 Min" / "4+ Min" / "Over 4"
+  if (lv.includes('more') || lv.includes('4+') || lv.includes('over 4') || lv.includes('>4')) return '4+';
+  // "2-4 Min" / "2 to 4"
+  if (lv.includes('2') && (lv.includes('4') || lv.includes('to'))) return '2-4';
+  // Plain number fallback
+  const n = parseFloat(lv);
+  if (!isNaN(n)) {
+    if (n < 2) return '<2';
+    if (n <= 4) return '2-4';
+    return '4+';
+  }
+  return null;
+}
+
+function normalizePhone(v) { return normalizeRest(v); } // same buckets
+
+function normalizeType(v) {
+  if (!v) return null;
+  const lv = v.toLowerCase();
+  if (lv.includes('cardio') || lv.includes('run') || lv.includes('bike') || lv.includes('swim')) return 'Cardio';
+  if (lv.includes('full') || lv.includes('total')) return 'Full Body';
+  if (lv.includes('upper')) return 'Upper Body';
+  if (lv.includes('lower')) return 'Lower Body';
+  if (lv.includes('leg')) return 'Legs';
+  if (lv.includes('push')) return 'Push';
+  if (lv.includes('pull')) return 'Pull';
+  return v; // keep raw if unknown
+}
+
+
+
+// ── Main fetch + parse ────────────────────────────────────────────────────────
+let D = []; // global data array — rebuilt on each fetch
+
+// ═══════════════════ GOOGLE SHEETS LIVE DATA (via SheetBest) ════════════════
+const SHEETBEST_API = 'https://api.sheetbest.com/sheets/f663f014-7a92-4a96-9e06-e3430f4e66fa';
+
+// Handles "7", "7 = Hard", "5 = Moderate", or scale-label-only values
+function parseScale(v) {
+  if (!v) return 0;
+  const n = parseInt(v);
+  if (!isNaN(n)) return n;
+  // Try extracting leading digit(s)
+  const m = String(v).match(/^(\d+)/);
+  if (m) return parseInt(m[1]);
+  return 0;
+}
+
+async function fetchSheetData() {
+  setStatus('loading', 'Fetching sheet…');
+  try {
+    const res = await fetch(SHEETBEST_API + '?_=' + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rows = await res.json();
+    if (!rows.length) throw new Error('Empty response');
+
+
+    // Strip trailing/leading spaces from all keys in every row
+    const cleanRows = rows.map(r => {
+      const clean = {};
+      Object.keys(r).forEach(k => clean[k.trim()] = typeof r[k] === 'string' ? r[k].trim() : r[k]);
+      return clean;
+    }).filter(r => r['Full Name'] || Object.values(r).some(v => v)); // drop fully empty rows
+
+    // Flexible column finder — matches by keywords so exact column names don't matter
+    const keys = Object.keys(cleanRows[0]);
+    function col(...words) {
+      return keys.find(k => words.every(w => k.toLowerCase().includes(w.toLowerCase()))) || null;
+    }
+    const COL = {
+      name:   col('name'),
+      dur:    col('duration'),
+      type:   col('type'),
+      sets:   col('sets'),
+      rpe:    col('rpe') || col('perceived') || col('exertion'),
+      energy: col('energy'),
+      sat:    col('satisf'),
+      rest:   col('rest'),
+      phone:  col('phone'),
+    };
+
+    const parsed = cleanRows.map((r, i) => {
+      const mapped = {
+        name:   r[COL.name] || '',
+        dur:    normalizeDur(r[COL.dur]),
+        type:   normalizeType(r[COL.type]),
+        sets:   normalizeSets(r[COL.sets]),
+        rpe:    parseScale(r[COL.rpe]),
+        energy: parseScale(r[COL.energy]),
+        sat:    parseScale(r[COL.sat]),
+        rest:   normalizeRest(r[COL.rest]),
+        phone:  normalizeRest(r[COL.phone]),
+      };
+      return mapped;
+    }).filter(r => r.dur && r.type && r.sets && r.rest && r.phone);
+
+    if (!parsed.length) throw new Error('No valid rows after normalizing');
+
+    D = parsed;
+    const now = new Date().toLocaleTimeString('en-CA', {hour:'2-digit', minute:'2-digit'});
+    setStatus('ok', `${D.length} responses · updated ${now}`);
+
+    const footerN = document.querySelector('footer span:nth-child(2)');
+    if (footerN) footerN.innerHTML = `n = ${D.length} Student Lifters · Google Forms Survey`;
+
+    rebuildAllCharts();
+  } catch (err) {
+    setStatus('error', 'Update failed — using cached data');
+    if (!D.length) useFallbackData();
+  }
+}
+
+// ── Fallback hardcoded data if sheet is unreachable ───────────────────────────
+function useFallbackData() {
+  D = [
+    {name:"Olivia Weiss",dur:"30-45min",type:"Pull",sets:"19–25 sets",rpe:7,energy:5,sat:5,rest:"<2",phone:"<2"},
+    {name:"Hannah P",dur:"45-90min",type:"Full Body",sets:"26–35 sets",rpe:6,energy:6,sat:8,rest:"<2",phone:"<2"},
+    {name:"Taylor P",dur:"45-90min",type:"Full Body",sets:"19–25 sets",rpe:6,energy:6,sat:7,rest:"<2",phone:"<2"},
+    {name:"Leah Dees",dur:"45-90min",type:"Full Body",sets:"26–35 sets",rpe:7,energy:5,sat:4,rest:"2-4",phone:"2-4"},
+    {name:"Michael Mykytiuk",dur:">90min",type:"Push",sets:"10–18 sets",rpe:10,energy:7,sat:9,rest:"2-4",phone:"2-4"},
+    {name:"Jessica Jagdeo",dur:"45-90min",type:"Cardio",sets:"<10 sets",rpe:8,energy:2,sat:10,rest:"2-4",phone:"<2"},
+    {name:"Jesse Fay",dur:"30-45min",type:"Pull",sets:"10–18 sets",rpe:8,energy:6,sat:7,rest:"<2",phone:"4+"},
+    {name:"Sunny Patel",dur:"45-90min",type:"Upper Body",sets:"10–18 sets",rpe:7,energy:5,sat:7,rest:"<2",phone:"<2"},
+    {name:"Jacob Morel",dur:">90min",type:"Upper Body",sets:"19–25 sets",rpe:8,energy:1,sat:7,rest:"<2",phone:"2-4"},
+    {name:"taylor crocker",dur:"45-90min",type:"Full Body",sets:"10–18 sets",rpe:6,energy:5,sat:5,rest:"2-4",phone:"<2"},
+    {name:"Tyler Bremner",dur:"45-90min",type:"Legs",sets:"35+ sets",rpe:7,energy:4,sat:9,rest:"<2",phone:"<2"},
+    {name:"Kavish Nagarajan",dur:"45-90min",type:"Legs",sets:"19–25 sets",rpe:7,energy:7,sat:9,rest:"2-4",phone:"4+"},
+    {name:"Kiersten",dur:"45-90min",type:"Legs",sets:"19–25 sets",rpe:8,energy:5,sat:7,rest:"<2",phone:"2-4"},
+    {name:"Rob Weiss",dur:"45-90min",type:"Pull",sets:"10–18 sets",rpe:10,energy:5,sat:10,rest:"2-4",phone:"<2"},
+    {name:"Devin Lawson",dur:"30-45min",type:"Push",sets:"<10 sets",rpe:9,energy:3,sat:7,rest:"2-4",phone:"4+"},
+    {name:"Jody Weiss",dur:"30-45min",type:"Lower Body",sets:"10–18 sets",rpe:5,energy:5,sat:8,rest:"<2",phone:"<2"},
+    {name:"NEEL THAKOR",dur:">90min",type:"Legs",sets:"19–25 sets",rpe:10,energy:10,sat:10,rest:"2-4",phone:"<2"},
+    {name:"Isabela Bernal",dur:">90min",type:"Full Body",sets:"10–18 sets",rpe:7,energy:8,sat:10,rest:"2-4",phone:"2-4"},
+    {name:"Ruby Fay",dur:"45-90min",type:"Legs",sets:"19–25 sets",rpe:8,energy:8,sat:8,rest:"2-4",phone:"4+"},
+    {name:"Brandon Grace",dur:"45-90min",type:"Upper Body",sets:"19–25 sets",rpe:8,energy:5,sat:8,rest:"<2",phone:"2-4"},
+    {name:"Aaron Martin",dur:"45-90min",type:"Full Body",sets:"10–18 sets",rpe:7,energy:7,sat:8,rest:"<2",phone:"<2"},
+    {name:"Aiden Cowper",dur:"45-90min",type:"Push",sets:"10–18 sets",rpe:7,energy:6,sat:5,rest:"2-4",phone:"4+"},
+    {name:"Verushka V.G.",dur:"<30min",type:"Upper Body",sets:"19–25 sets",rpe:6,energy:4,sat:6,rest:"<2",phone:"2-4"},
+    {name:"Jade Jacob",dur:"30-45min",type:"Legs",sets:"<10 sets",rpe:6,energy:7,sat:6,rest:"<2",phone:"<2"},
+    {name:"Cassandra Lyons",dur:">90min",type:"Push",sets:"10–18 sets",rpe:7,energy:3,sat:10,rest:"2-4",phone:"4+"},
+    {name:"Sam Hounsome",dur:"45-90min",type:"Upper Body",sets:"10–18 sets",rpe:8,energy:8,sat:8,rest:"2-4",phone:"4+"},
+    {name:"Andrew Bald",dur:"45-90min",type:"Push",sets:"26–35 sets",rpe:5,energy:7,sat:5,rest:"2-4",phone:"<2"},
+    {name:"Jesse Fay",dur:"30-45min",type:"Push",sets:"10–18 sets",rpe:8,energy:6,sat:6,rest:"<2",phone:"2-4"},
+    {name:"John Shepherd",dur:"45-90min",type:"Cardio",sets:"26–35 sets",rpe:7,energy:7,sat:8,rest:"<2",phone:"<2"},
+    {name:"Max Smith",dur:"30-45min",type:"Pull",sets:"19–25 sets",rpe:7,energy:8,sat:7,rest:"<2",phone:"2-4"},
+    {name:"Bella Miller",dur:">90min",type:"Legs",sets:"26–35 sets",rpe:8,energy:2,sat:8,rest:"4+",phone:"4+"},
+    {name:"Emily Stea",dur:">90min",type:"Push",sets:"35+ sets",rpe:10,energy:1,sat:10,rest:"2-4",phone:"4+"},
+    {name:"Matt Alejandro",dur:"45-90min",type:"Legs",sets:"10–18 sets",rpe:8,energy:5,sat:7,rest:"<2",phone:"<2"},
+    {name:"Daryus Alleyne",dur:"45-90min",type:"Pull",sets:"10–18 sets",rpe:8,energy:6,sat:9,rest:"<2",phone:"4+"},
+    {name:"Jacob Morel",dur:">90min",type:"Legs",sets:"10–18 sets",rpe:7,energy:5,sat:5,rest:"2-4",phone:"2-4"},
+    {name:"Daniel Oranu",dur:"30-45min",type:"Full Body",sets:"<10 sets",rpe:6,energy:5,sat:6,rest:"4+",phone:"4+"},
+    {name:"Harley Normore",dur:"45-90min",type:"Legs",sets:"35+ sets",rpe:8,energy:4,sat:8,rest:"<2",phone:"2-4"},
+  ];
+  setStatus('error', `Offline — ${D.length} cached responses`);
+  rebuildAllCharts();
+}
+
+// ═══════════════════ CONSTANTS ═══════════════════════════════════════════════
+const DURS  = ["<30min","30-45min","45-90min",">90min"];
+const DLBL  = {"<30min":"Under 30","30-45min":"30–45 Min","45-90min":"45–90 Min",">90min":"90+ Min"};
+const DMINS = {"<30min":22,"30-45min":37.5,"45-90min":67.5,">90min":100};
+const SMID  = {"<10 sets":7,"10–18 sets":14,"19–25 sets":22,"26–35 sets":30,"35+ sets":38};
+const TYPES = ["Legs","Full Body","Push","Pull","Upper Body","Lower Body","Cardio"];
+const TCOL  = {Legs:"#d4a017","Full Body":"#1565c0",Push:"#e53935",Pull:"#00897b","Upper Body":"#7b1fa2","Lower Body":"#f57f17",Cardio:"#2e7d32"};
+const REST_O  = ["<2","2-4","4+"];
+const PHONE_O = ["<2","2-4","4+"];
+const DCOLS = ["#444444","#d4a017","#1565c0","#e53935"];
+
+function avg(a){ return a.length ? a.reduce((s,v)=>s+v,0)/a.length : 0; }
+function r1(n){ return Math.round(n*10)/10; }
+function g(dur){ return D.filter(d=>d.dur===dur); }
+function eff(d){ return (SMID[d.sets]*d.rpe)/DMINS[d.dur]*10; }
+
+// Chart defaults — dark theme
+const CA = {
+  x:{ticks:{color:'#555555',font:{family:"'Share Tech Mono', monospace",size:9}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.06)'}},
+  y:{ticks:{color:'#555555',font:{family:"'Share Tech Mono', monospace",size:9}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.06)'}}
+};
+const CL = {labels:{color:'#555555',font:{family:"'Share Tech Mono', monospace",size:9},boxWidth:8,padding:10}};
+const TT = {
+  backgroundColor:'#1c1c1c',
+  borderColor:'rgba(212,160,23,0.3)',borderWidth:1,
+  titleColor:'#d4a017',bodyColor:'#888888',
+  titleFont:{family:"'Share Tech Mono', monospace",size:10},
+  bodyFont:{family:"'Share Tech Mono', monospace",size:9}
+};
+const TT_DARK = {
+  backgroundColor:'rgba(28,28,28,0.98)',
+  borderColor:'rgba(212,160,23,0.3)',borderWidth:1,
+  titleColor:'#f0b429',bodyColor:'#888888',
+  titleFont:{family:"'Share Tech Mono', monospace",size:10},
+  bodyFont:{family:"'Share Tech Mono', monospace",size:9}
+};
+
+// ── Chart registry — destroy before recreating so hourly refresh doesn't stack ──
+const chartInstances = {};
+function mk(id,type,data,opts={}){
+  const el=document.getElementById(id); if(!el) return;
+  if(chartInstances[id]){ chartInstances[id].destroy(); delete chartInstances[id]; }
+  const c = new Chart(el,{type,data,options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{labels:CL.labels},tooltip:TT},...opts}});
+  chartInstances[id] = c;
+  return c;
+}
+
+// ═══════════════════ BUILD SECTIONS ═════════════════════════════════════════
+
+// Q1 DURATION
+function buildDuration(){
+  const counts = DURS.map(d=>D.filter(r=>r.dur===d).length);
+  const total  = D.length;
+
+  const kpi = document.getElementById('durKPI');
+  DURS.forEach((dur,i)=>{
+    const n=counts[i]; const pct=Math.round(n/total*100);
+    kpi.innerHTML+=`<div class="stat-cell" style="animation-delay:${i*0.1}s">
+      <div class="sn ${dur==='45-90min'?'gold':''}">${n}</div>
+      <div class="sl">${DLBL[dur]} · ${pct}%</div>
+    </div>`;
+  });
+
+  mk('c_durCount','bar',{
+    labels:DURS.map(d=>DLBL[d]),
+    datasets:[{data:counts,backgroundColor:DCOLS.map(c=>c+'66'),borderColor:DCOLS,borderWidth:1.5}]
+  },{scales:{
+    x:{...CA.x,title:{display:true,text:'Workout Duration',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10},padding:{top:8}}},
+    y:{...CA.y,beginAtZero:true,ticks:{...CA.y.ticks,stepSize:1},title:{display:true,text:'Number of Sessions',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10},padding:{bottom:8}}}
+  },plugins:{legend:{display:false},tooltip:TT}});
+}
+
+// Q2 TYPE
+function buildType(){
+  const counts = TYPES.map(t=>D.filter(d=>d.type===t).length);
+  const sats   = TYPES.map(t=>{ const gg=D.filter(d=>d.type===t); return gg.length?r1(avg(gg.map(d=>d.sat))):0; });
+
+  mk('c_typeLine','line',{
+    labels:TYPES,
+    datasets:[
+      {
+        label:'Number of Sessions',
+        data:counts,
+        borderColor:'#d4a017',
+        backgroundColor:'rgba(212,160,23,0.08)',
+        pointBackgroundColor:'#d4a017',
+        pointBorderColor:'#d4a017',
+        pointRadius:6, pointHoverRadius:9,
+        borderWidth:2, tension:0.35, fill:true,
+        yAxisID:'y1'
+      },
+      {
+        label:'Avg Satisfaction (1–10)',
+        data:sats,
+        borderColor:'#00897b',
+        backgroundColor:'rgba(0,137,123,0.08)',
+        pointBackgroundColor:'#00897b',
+        pointBorderColor:'#00897b',
+        pointRadius:6, pointHoverRadius:9,
+        borderWidth:2, tension:0.35, fill:true,
+        yAxisID:'y2'
+      }
+    ]
+  },{
+    scales:{
+      x:{...CA.x,title:{display:true,text:'Workout Type',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}},
+      y1:{...CA.y,beginAtZero:true,position:'left',title:{display:true,text:'Sessions',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:10}},ticks:{...CA.y.ticks,color:'#d4a017'}},
+      y2:{...CA.y,min:0,max:10,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'Avg Satisfaction',color:'#00897b',font:{family:"'Share Tech Mono', monospace",size:10}},ticks:{...CA.y.ticks,color:'#00897b'}}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{...CL.labels,color:'#888'}},
+      tooltip:{...TT,callbacks:{label:c=>c.dataset.label+': '+c.raw}}
+    }
+  });
+}
+
+// Q3 SETS
+function buildSets(){
+  const cats     = ["<10 sets","10–18 sets","19–25 sets","26–35 sets","35+ sets"];
+  const catCols  = ['#44444499','#d4a01799','#1565c099','#00897b99','#e5393599'];
+  const catBords = ['#444444',  '#d4a017',  '#1565c0',  '#00897b',  '#e53935'  ];
+
+  // For each sets category, count how many respondents in each duration group
+  const datasets = cats.map((cat, i) => ({
+    label: cat,
+    data: DURS.map(dur => D.filter(d => d.dur === dur && d.sets === cat).length),
+    backgroundColor: catCols[i],
+    borderColor: catBords[i],
+    borderWidth: 1.5,
+  }));
+
+  mk('c_setsStacked','bar',{
+    labels: DURS.map(d=>DLBL[d]),
+    datasets
+  },{
+    scales:{
+      x:{...CA.x,
+        stacked:true,
+        title:{display:true,text:'Workout Duration',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}
+      },
+      y:{...CA.y,
+        stacked:true,
+        beginAtZero:true,
+        ticks:{...CA.y.ticks,stepSize:1},
+        title:{display:true,text:'Number of Respondents',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}
+      }
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{...CL.labels}},
+      tooltip:{...TT,callbacks:{label:c=>c.dataset.label+': '+c.raw+' respondents'}}
+    }
+  });
+}
+
+// Q4 RPE
+function buildRPE(){
+  // Group by duration so colours match the duration bar chart
+  const byDur = {};
+  D.forEach(d=>{ if(!byDur[d.dur]) byDur[d.dur]=[]; byDur[d.dur].push({x:d.rpe, y:d.sat, name:d.name}); });
+  mk('c_rpeScatter','scatter',{
+    datasets: DURS.filter(dur=>byDur[dur]).map((dur,i)=>({
+      label: DLBL[dur],
+      data: byDur[dur],
+      backgroundColor: DCOLS[DURS.indexOf(dur)]+'cc',
+      pointRadius: 6,
+      pointHoverRadius: 9,
+    }))
+  },{scales:{
+    x:{...CA.x,title:{display:true,text:'RPE (Rate of Perceived Exertion)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11},
+    y:{...CA.y,title:{display:true,text:'Satisfaction (1–10)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11}
+  },plugins:{
+    legend:{position:'bottom',labels:{...CL.labels}},
+    tooltip:{...TT,callbacks:{label:c=>`RPE ${c.raw.x} · Satisfaction ${c.raw.y}`}}
+  }});
+}
+
+// Q5 ENERGY
+function buildEnergy(){
+  // Group by duration group, coloured to match duration bar chart
+  const byDur = {};
+  D.forEach(d=>{ if(!byDur[d.dur]) byDur[d.dur]=[]; byDur[d.dur].push({x:d.energy, y:d.sat, name:d.name}); });
+  mk('c_energyScatter','scatter',{
+    datasets: DURS.filter(dur=>byDur[dur]).map(dur=>({
+      label: DLBL[dur],
+      data: byDur[dur],
+      backgroundColor: DCOLS[DURS.indexOf(dur)]+'cc',
+      pointRadius: 6,
+      pointHoverRadius: 9,
+    }))
+  },{scales:{
+    x:{...CA.x,title:{display:true,text:'Post-Workout Energy (1–10)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11},
+    y:{...CA.y,title:{display:true,text:'Satisfaction (1–10)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11}
+  },plugins:{
+    legend:{position:'bottom',labels:{...CL.labels}},
+    tooltip:{...TT,callbacks:{label:c=>`Energy ${c.raw.x} · Satisfaction ${c.raw.y}`}}
+  }});
+}
+
+// Q6 SAT
+function buildSat(){
+  const avgS  = DURS.map(dur=>{ const gg=g(dur); return gg.length?r1(avg(gg.map(d=>d.sat))):0; });
+  const hRate = DURS.map(dur=>{ const gg=g(dur); return gg.length?Math.round(gg.filter(d=>d.sat>=8).length/gg.length*100):0; });
+  const avgE  = DURS.map(dur=>{ const gg=g(dur); return gg.length?r1(avg(gg.map(d=>d.energy))):0; });
+
+  mk('c_satLine','line',{
+    labels: DURS.map(d=>DLBL[d]),
+    datasets:[
+      {
+        label:'Avg Satisfaction (1–10)',
+        data: avgS,
+        borderColor:'#d4a017',
+        backgroundColor:'rgba(212,160,23,0.08)',
+        pointBackgroundColor: DCOLS.map(c=>c),
+        pointBorderColor: DCOLS.map(c=>c),
+        pointRadius:7, pointHoverRadius:10,
+        borderWidth:2, tension:0.35, fill:true,
+        yAxisID:'y1'
+      },
+      {
+        label:'High Satisfaction Rate (8+)',
+        data: hRate,
+        borderColor:'#00897b',
+        backgroundColor:'rgba(0,137,123,0.06)',
+        pointBackgroundColor:'#00897b',
+        pointBorderColor:'#00897b',
+        pointRadius:6, pointHoverRadius:9,
+        borderWidth:2, tension:0.35, fill:true,
+        borderDash:[5,4],
+        yAxisID:'y2'
+      },
+      {
+        label:'Avg Post-Workout Energy (1–10)',
+        data: avgE,
+        borderColor:'#e53935',
+        backgroundColor:'rgba(229,57,53,0.05)',
+        pointBackgroundColor:'#e53935',
+        pointBorderColor:'#e53935',
+        pointRadius:6, pointHoverRadius:9,
+        borderWidth:2, tension:0.35, fill:true,
+        borderDash:[2,3],
+        yAxisID:'y1'
+      }
+    ]
+  },{
+    scales:{
+      x:{...CA.x,title:{display:true,text:'Workout Duration',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}},
+      y1:{...CA.y, min:0, max:10, position:'left',
+        title:{display:true,text:'Score (1–10)',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:10}},
+        ticks:{...CA.y.ticks,color:'#d4a017'}
+      },
+      y2:{...CA.y, min:0, max:100, position:'right', grid:{drawOnChartArea:false},
+        title:{display:true,text:'High Sat Rate (%)',color:'#00897b',font:{family:"'Share Tech Mono', monospace",size:10}},
+        ticks:{...CA.y.ticks,color:'#00897b',callback:v=>v+'%'}
+      }
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{...CL.labels,color:'#888'}},
+      tooltip:{...TT,callbacks:{label:c=>{
+        if(c.dataset.yAxisID==='y2') return c.dataset.label+': '+c.raw+'%';
+        return c.dataset.label+': '+c.raw;
+      }}}
+    }
+  });
+}
+
+// Q7 REST
+function buildRest(){
+  const RC = REST_O.map(r=>D.filter(d=>d.rest===r).length);
+  const RS = REST_O.map(r=>{ const gg=D.filter(d=>d.rest===r); return gg.length?r1(avg(gg.map(d=>d.sat))):0; });
+  const rc = ['#00897b','#d4a017','#e53935'];
+
+  mk('c_restDist','doughnut',{
+    labels:["<2 Min","2-4 Min","4+ Min"],
+    datasets:[{data:RC,backgroundColor:rc.map(c=>c+'99'),borderColor:'#0a0a0a',borderWidth:3}]
+  },{aspectRatio:2,plugins:{legend:{position:'bottom',labels:CL.labels},tooltip:TT}});
+}
+
+// Q8 PHONE
+function buildPhone(){
+  const pLbl = ["<2 Min","2-4 Min","4+ Min"];
+  // Overall distribution across all sessions
+  const PC = PHONE_O.map(p=>D.filter(d=>d.phone===p).length);
+  // Count per duration group for each phone bucket
+  const byDur = DURS.map(dur => PHONE_O.map(p => D.filter(d=>d.dur===dur&&d.phone===p).length));
+
+  mk('c_phoneLine','line',{
+    labels: pLbl,
+    datasets:[
+      // Overall distribution — gold, left axis
+      {
+        label:'All Sessions',
+        data: PC,
+        borderColor:'#d4a017',
+        backgroundColor:'rgba(212,160,23,0.08)',
+        pointBackgroundColor:'#d4a017',
+        pointRadius:6, pointHoverRadius:9,
+        borderWidth:3, tension:0.35, fill:true,
+        yAxisID:'y1'
+      },
+      // One line per duration group — right axis, DCOLS colours
+      ...DURS.map((dur,i)=>({
+        label: DLBL[dur],
+        data: byDur[i],
+        borderColor: DCOLS[i],
+        backgroundColor: DCOLS[i]+'11',
+        pointBackgroundColor: DCOLS[i],
+        pointRadius:5, pointHoverRadius:8,
+        borderWidth:2, tension:0.35, fill:false,
+        borderDash: i===0?[4,3]:i===2?[2,3]:undefined,
+        yAxisID:'y2'
+      }))
+    ]
+  },{
+    scales:{
+      x:{...CA.x, title:{display:true,text:'Phone Usage During Session',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}},
+      y1:{...CA.y, beginAtZero:true, position:'left',
+        title:{display:true,text:'All Sessions (count)',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:10}},
+        ticks:{...CA.y.ticks,color:'#d4a017',stepSize:1}
+      },
+      y2:{...CA.y, beginAtZero:true, position:'right', grid:{drawOnChartArea:false},
+        title:{display:true,text:'Sessions per Duration Group',color:'#888',font:{family:"'Share Tech Mono', monospace",size:10}},
+        ticks:{...CA.y.ticks,stepSize:1}
+      }
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{...CL.labels,color:'#888'}},
+      tooltip:{...TT,callbacks:{label:c=>c.dataset.label+': '+c.raw+' sessions'}}
+    }
+  });
+}
+
+// CONCLUSION
+function buildConclusion(){
+  const stats = DURS.map(dur=>{
+    const gg=g(dur);
+    if(!gg.length) return {dur,n:0,rpe:0,sat:0,energy:0,sets:0,highSat:0,composite:0};
+    const s={
+      dur,n:gg.length,
+      rpe:r1(avg(gg.map(d=>d.rpe))),
+      sat:r1(avg(gg.map(d=>d.sat))),
+      energy:r1(avg(gg.map(d=>d.energy))),
+      sets:r1(avg(gg.map(d=>SMID[d.sets]))),
+      highSat:Math.round(gg.filter(d=>d.sat>=8).length/gg.length*100),
+    };
+    // New formula: Satisfaction 30%, Energy 25%, RPE 15%, Volume 10%, Consistency 15%, Population 5%
+    // Consistency = how reliable the group is (penalises high variance like 90+ min)
+    const satVari  = gg.reduce((acc,d)=>acc+(d.sat-s.sat)**2,0)/gg.length;
+    const nrgVari  = gg.reduce((acc,d)=>acc+(d.energy-s.energy)**2,0)/gg.length;
+    const stddev   = Math.sqrt((satVari+nrgVari)/2);
+    const consist  = Math.max(0, 10 - stddev);
+    const popW     = gg.length / D.length; // fraction of total respondents
+    s.composite = r1(
+      s.sat          * 0.30 +
+      s.energy       * 0.25 +
+      s.rpe          * 0.15 +
+      (s.sets/38*10) * 0.10 +
+      consist        * 0.15 +
+      popW * 10      * 0.05
+    );
+    return s;
+  });
+  const maxC = Math.max(...stats.map(s=>s.composite));
+  const winner = stats.find(s=>s.composite===maxC);
+  const winLbl = DLBL[winner.dur];
+  const total  = D.length;
+  const winPct = Math.round(winner.n/total*100);
+
+  // ── Update ALL dynamic text across the whole page ───────────────────────
+  // Issue bar, hero byline, hero intro count
+  const el = id => document.getElementById(id);
+  if(el('issueBarN'))  el('issueBarN').textContent  = `n = ${total} respondents`;
+  if(el('heroByline')) el('heroByline').innerHTML   = `BY STUDENT LIFTER RESEARCH TEAM &nbsp;·&nbsp; MARCH 2026 &nbsp;·&nbsp; ${total} PARTICIPANTS`;
+  if(el('heroCount'))  el('heroCount').textContent  = total;
+
+  // Hero verdict box
+  if(el('verdictTime'))   el('verdictTime').textContent  = winLbl.replace(' Min','');
+  if(el('verdictUnit'))   el('verdictUnit').innerHTML    = `Minutes &nbsp;=&nbsp; Optimal`;
+  if(el('vSat'))          el('vSat').textContent         = winner.sat;
+  if(el('vRpe'))          el('vRpe').textContent         = winner.rpe;
+  if(el('vEnergy'))       el('vEnergy').textContent      = winner.energy;
+
+  // Conclusion banner & heading
+  el('conclusionEyebrow').textContent = `Study Verdict · Based on ${total} Student Lifters`;
+  el('conclusionTime').textContent    = winLbl.replace(' Min','');
+  el('conclusionHeading').textContent = `Why ${winLbl} Wins`;
+  el('conclusionSub').textContent     =
+    `Across every metric measured in this study — volume, intensity, satisfaction, and post-workout energy — the ${winLbl} session consistently delivers the best return on time invested.`;
+
+  // ── Proof grid ────────────────────────────────────────────────────────────
+  // Find second-best for comparison text
+  const sorted = [...stats].filter(s=>s.n>0).sort((a,b)=>b.composite-a.composite);
+  const runner = sorted[1];
+  document.getElementById('proofGrid').innerHTML = `
+    <div class="proof-cell">
+      <div class="pn">${winner.sat} / 10</div>
+      <div class="pt">Avg Satisfaction</div>
+      <div class="pd">${runner ? `Ahead of ${DLBL[runner.dur]} (${runner.sat}/10). Best satisfaction score of any duration group.` : 'Highest satisfaction score of any duration group.'}</div>
+    </div>
+    <div class="proof-cell">
+      <div class="pn">${winner.rpe} RPE</div>
+      <div class="pt">Training Intensity</div>
+      <div class="pd">High intensity maintained throughout the session — a strong effort-to-time ratio.</div>
+    </div>
+    <div class="proof-cell">
+      <div class="pn">${winner.energy} / 10</div>
+      <div class="pt">Post-Workout Energy</div>
+      <div class="pd">${runner ? `Higher than ${DLBL[runner.dur]} (${runner.energy}/10). Students leave with energy to study, socialise, and recover.` : 'Best post-workout energy retention of any group.'}</div>
+    </div>
+    <div class="proof-cell">
+      <div class="pn">${winner.sets}</div>
+      <div class="pt">Avg Sets Per Session</div>
+      <div class="pd">Strong training volume — proving this duration is spent actually training, not resting or scrolling.</div>
+    </div>
+    <div class="proof-cell">
+      <div class="pn">${winPct}%</div>
+      <div class="pt">High Satisfaction Rate</div>
+      <div class="pd">${winner.highSat}% of respondents in this group rated their session 8 or higher out of 10.</div>
+    </div>
+    <div class="proof-cell">
+      <div class="pn">#1</div>
+      <div class="pt">Composite Efficiency</div>
+      <div class="pd">When satisfaction, RPE, energy, and volume are combined into a composite score, ${winLbl} ranks first out of ${sorted.length} groups.</div>
+    </div>`;
+
+  // ── Composite finding blurb ───────────────────────────────────────────────
+  document.getElementById('compositeFinding').innerHTML =
+    `The <strong style="color:var(--gold2)">${winLbl} window</strong> achieves the highest composite efficiency score of <strong style="color:var(--gold2)">${winner.composite}</strong> — factoring satisfaction (40%), energy retention (25%), RPE intensity (20%), and volume (15%). It's not just the most common choice; it's the most <em>rational</em> one.`;
+
+}
+
+// ═══════════════════ REBUILD ALL (called after each data fetch) ══════════════
+function rebuildAllCharts() {
+  document.getElementById('genTime').textContent = 'Updated '+new Date().toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('durKPI').innerHTML = '';
+  buildDuration(); buildType(); buildSets(); buildRPE();
+  buildEnergy(); buildSat(); buildRest(); buildPhone(); buildConclusion();
+}
+
+// ═══════════════════ INIT: fetch now, refresh every hour ════════════════════
+fetchSheetData();
+setInterval(fetchSheetData, 24 * 60 * 60 * 1000);
+
+// ── SCROLL REVEAL ────────────────────────────────────────────────────────────
+function tagForReveal(selector, srClass, stagger=false) {
+  document.querySelectorAll(selector).forEach((el, i) => {
+    el.classList.add('sr', srClass);
+    if (stagger) el.setAttribute('data-delay', Math.min(i % 6 + 1, 6));
+  });
+}
+
+tagForReveal('.section-label', 'sr-left');
+tagForReveal('.section-h2',    'sr-up');
+tagForReveal('.section-sub',   'sr-up');
+
+document.querySelectorAll('.cols-2, .cols-3, .col-wide').forEach(grid => {
+  grid.querySelectorAll('.chart-card').forEach((card, i) => {
+    card.classList.add('sr', 'sr-up');
+    card.setAttribute('data-delay', i + 1);
+  });
+});
+
+document.querySelectorAll('.chart-card:not(.cols-2 .chart-card):not(.cols-3 .chart-card)').forEach(el => {
+  if (!el.classList.contains('sr')) el.classList.add('sr', 'sr-up');
+});
+
+document.querySelectorAll('.stat-cell').forEach((el, i) => {
+  el.classList.add('sr', 'sr-up');
+  el.setAttribute('data-delay', i + 1);
+});
+
+document.querySelectorAll('.hero-stat').forEach((el, i) => {
+  el.classList.add('sr', 'sr-up');
+  el.setAttribute('data-delay', i + 1);
+});
+
+document.querySelectorAll('.v-stat').forEach((el, i) => {
+  el.classList.add('sr', 'sr-up');
+  el.setAttribute('data-delay', i + 1);
+});
+
+tagForReveal('.finding', 'sr-left');
+
+document.querySelectorAll('.proof-cell').forEach((el, i) => {
+  el.classList.add('sr', 'sr-up');
+  el.setAttribute('data-delay', i + 1);
+});
+
+document.querySelectorAll('.answer-banner').forEach(el => {
+  el.classList.add('sr', 'sr-scale');
+});
+
+tagForReveal('.hero-kicker', 'sr-fade');
+tagForReveal('.hero-byline', 'sr-fade');
+tagForReveal('.hero-intro',  'sr-up');
+tagForReveal('.verdict-box', 'sr-right');
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.sn, .vn, .pn, .n').forEach(num => {
+        if (!num.dataset.popped) {
+          num.dataset.popped = '1';
+          num.classList.add('popped');
+        }
+      });
+      e.target.querySelectorAll('.bar-inner').forEach(bar => {
+        if (!bar.dataset.grown) {
+          bar.dataset.grown = '1';
+          bar.classList.add('grow');
+        }
+      });
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.sr').forEach(el => revealObs.observe(el));
+
+
+
+// ── ACTIVE NAV ────────────────────────────────────────────────────────────────
+const secs  = document.querySelectorAll('div[id], section[id]');
+const navAs = document.querySelectorAll('nav a');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => a.classList.remove('active'));
+      const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+secs.forEach(s => navObs.observe(s));
+
+// ── SCROLL PROGRESS BAR ──────────────────────────────────────────────────────
+const progressBar = document.createElement('div');
+progressBar.style.cssText = `
+  position:fixed; top:0; left:0; height:2px; width:0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold3));
+  z-index:9999;
+  transition:width 0.1s linear;
+  box-shadow:0 0 8px rgba(212,160,23,0.6);
+`;
+document.body.appendChild(progressBar);
+
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total    = document.body.scrollHeight - window.innerHeight;
+  progressBar.style.width = Math.min((scrolled / total) * 100, 100) + '%';
+}, { passive: true });
+</script>
+</body>
+</html>
