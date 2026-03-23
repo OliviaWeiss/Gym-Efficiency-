@@ -242,27 +242,27 @@ nav a:hover, nav a.active { color: var(--gold2); border-bottom-color: var(--gold
 
 .chart-title {
   font-family:'Share Tech Mono', monospace;
-  font-size:0.58rem; text-transform:uppercase; letter-spacing:0.15em;
-  color:var(--muted); margin-bottom:1.4rem;
+  font-size:0.85rem; text-transform:uppercase; letter-spacing:0.15em;
+  color:var(--pale); margin-bottom:1.4rem;
   display:flex; justify-content:space-between; align-items:center;
 }
 .ctag {
   background:var(--border);
   color: var(--muted);
   padding:0.12rem 0.45rem;
-  font-size:0.5rem; letter-spacing:0.06em;
+  font-size:0.7rem; letter-spacing:0.06em;
   text-transform:uppercase;
 }
 
 /* ══ FINDING BLOCKS ═══════════════════════════════════════════════════════════*/
 .finding {
-  border-left: 3px solid var(--gold);
-  padding: 1.2rem 1.6rem;
+  border-left: 4px solid var(--gold);
+  padding: 1.8rem 2.2rem;
   background: var(--glow);
   margin-top: 2rem;
-  font-size:0.85rem; line-height:1.85; color:var(--light);
+  font-size:1.05rem; line-height:1.9; color:var(--pale);
 }
-.finding strong { color: var(--pale); font-weight: 500; }
+.finding strong { color: var(--white); font-weight: 600; }
 .finding em { color: var(--gold2); font-style: normal; }
 .finding.teal { border-color:var(--teal); background:rgba(0,137,123,0.07); }
 .finding.teal strong { color:#4db6ac; }
@@ -542,12 +542,12 @@ footer strong { color:var(--gold); }
     <div class="hero-left">
       <div class="hero-kicker">Gym Efficiency Research · Spring 2026</div>
       <h1>Does Spending<br>More Time in<br>the Gym Actually<br><em>Work?</em></h1>
-      <div class="hero-byline" id="heroByline">BY STUDENT LIFTER RESEARCH TEAM &nbsp;·&nbsp; MARCH 2026 &nbsp;·&nbsp; — PARTICIPANTS</div>
+      <div class="hero-byline" id="heroByline">BY STUDENT LIFTER RESEARCH INDIVIDUAL &nbsp;·&nbsp; MARCH 2026 &nbsp;·&nbsp; — PARTICIPANTS</div>
       <p class="hero-intro">
-        This study explores gym efficiency and workout duration among student lifters. Some people train for 45 minutes while others spend two hours or more — but it's not always clear whether longer workouts actually produce better results. By collecting data on workout duration, sets completed, RPE, energy levels, satisfaction, rest intervals, and phone usage from <strong id="heroCount">—</strong> student lifters, this project analyses whether shorter workouts can be just as effective — or even more efficient — than longer sessions. The results are visualised below to compare trends across all respondents and identify patterns in <strong>training efficiency and effort per minute</strong>.
+        This study explores gym efficiency and workout duration among student lifters. Some people train for 45 minutes while others spend two hours or more but it's not always clear whether longer workouts actually produce better results. By collecting data on workout duration, sets completed, RPE, energy levels, satisfaction, rest intervals, and phone usage from <strong id="heroCount">—</strong> student lifters, this project analyses whether shorter workouts can be just as effective or even more efficient than longer sessions. The results are visualised below to compare trends across all respondents and identify patterns in <strong>training efficiency and effort per minute</strong>.
       </p>
       <p class="hero-intro" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
-        This is an <strong>ongoing study</strong> — the dashboard updates once daily as new responses are submitted, so all charts, averages, and conclusions reflect the most current data available.
+        This is an <strong>ongoing study</strong> the dashboard updates once daily as new responses are submitted, so all charts, averages, and conclusions reflect the most current data available.
       </p>
     </div>
     <div>
@@ -601,7 +601,7 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="duration">
   <div class="section-label" data-n="Q1 ·">Workout Duration</div>
   <h2 class="section-h2">How Long Did You Train?</h2>
-  <p class="section-sub">The primary variable of this study. How sessions distribute across four duration groups reveals where most student lifters spend their time — and which group gives the most back.</p>
+  <p class="section-sub">The primary variable of this study. How sessions distribute across four duration groups reveals where most student lifters spend their time and which group gives the most back.</p>
 
   <div class="stat-strip" id="durKPI"></div>
 
@@ -611,7 +611,7 @@ footer strong { color:var(--gold); }
   </div>
 
   <div class="finding">
-    <strong>45–90 minutes is the dominant session length</strong> — chosen by 55% of all respondents. Sessions under 30 minutes are the rarest (just 1 person). The data reflects typical student gym habits: enough time to get serious work done, not so long that daily life is sacrificed.
+    <strong>45–90 minutes is the dominant session length</strong> chosen by 55% of all respondents. Sessions under 30 minutes are the rarest (just 1 person). The data reflects typical student gym habits: enough time to get serious work done, not so long that daily life is sacrificed.
   </div>
 </div>
 
@@ -619,7 +619,7 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="type">
   <div class="section-label" data-n="Q2 ·">Workout Type</div>
   <h2 class="section-h2">What Did You Train?</h2>
-  <p class="section-sub">Seven training styles appear in the data — from Legs to Cardio. Understanding which types dominate and which produce the most satisfaction helps contextualise the duration findings.</p>
+  <p class="section-sub">Seven training styles appear in the data from Legs to Cardio. Understanding which types dominate and which produce the most satisfaction helps contextualise the duration findings.</p>
 
   <div class="chart-card">
     <div class="chart-title">Sessions &amp; Avg Satisfaction by Workout Type <span class="ctag">Line</span></div>
@@ -627,7 +627,7 @@ footer strong { color:var(--gold); }
   </div>
 
   <div class="finding teal">
-    <strong>Legs</strong> is the most frequently trained group (9 sessions), but <strong>Pull and Cardio sessions score highest for satisfaction</strong>. This suggests the type of training matters as much as its duration — focused pull work and cardio leave lifters feeling more accomplished per minute spent.
+    <strong>Legs</strong> is the most frequently trained group (9 sessions), but <strong>Pull and Cardio sessions score highest for satisfaction</strong>. This suggests the type of training matters as much as its duration focused pull work and cardio leave lifters feeling more accomplished per minute spent.
   </div>
 </div>
 
@@ -643,7 +643,7 @@ footer strong { color:var(--gold); }
   </div>
 
   <div class="finding">
-    <strong>Sets completed do not scale linearly with time.</strong> The 45–90 min group averages the highest set count. Surprisingly, 90+ minute sessions show <strong>no significant increase in sets</strong> — the extra time appears to be absorbed by longer rest, phone usage, and socialising rather than additional training. <em>More time ≠ more work.</em>
+    <strong>Sets completed do not scale linearly with time.</strong> The 45–90 min group averages the highest set count. Surprisingly, 90+ minute sessions show <strong>no significant increase in sets</strong> the extra time appears to be absorbed by longer rest, phone usage, and socialising rather than additional training. <em>More time ≠ more work.</em>
   </div>
 </div>
 
@@ -651,15 +651,15 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="rpe">
   <div class="section-label" data-n="Q4 ·">Average RPE</div>
   <h2 class="section-h2">How Hard Did You Actually Push?</h2>
-  <p class="section-sub">Rate of Perceived Exertion (1–10) measures effort intensity. The assumption is that shorter sessions are easier — the data disagrees.</p>
+  <p class="section-sub">Rate of Perceived Exertion (1–10) measures effort intensity. The assumption is that shorter sessions are easier the data disagrees.</p>
 
   <div class="chart-card">
-    <div class="chart-title">RPE vs. Satisfaction — Every Session by Duration Group <span class="ctag">Scatter</span></div>
+    <div class="chart-title">RPE vs. Satisfaction Every Session by Duration Group <span class="ctag">Scatter</span></div>
     <canvas id="c_rpeScatter"></canvas>
   </div>
 
   <div class="finding">
-    <strong>30–45 minute sessions have the highest average RPE (7.6)</strong> — higher than both 45–90 min and 90+ min sessions. Lifters with limited time compensate by training harder. This is critical: <strong>short workouts are not lazy workouts</strong>. They're more intense, minute-for-minute, than their longer counterparts.
+    <strong>30–45 minute sessions have the highest average RPE (7.6)</strong> higher than both 45–90 min and 90+ min sessions. Lifters with limited time compensate by training harder. This is critical: <strong>short workouts are not lazy workouts</strong>. They're more intense, minute for minute, than their longer counterparts.
   </div>
 </div>
 
@@ -667,15 +667,15 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="energy">
   <div class="section-label" data-n="Q5 ·">Energy Level After Workout</div>
   <h2 class="section-h2">What Does the Workout Cost You?</h2>
-  <p class="section-sub">Post-workout energy is the hidden variable — especially for students who need focus after the gym. Longer sessions may be draining a resource you can't afford to lose.</p>
+  <p class="section-sub">Post workout energy is the hidden variable especially for students who need focus after the gym. Longer sessions may be draining a resource you can't afford to lose.</p>
 
   <div class="chart-card">
-    <div class="chart-title">Post-Workout Energy vs. Satisfaction — Every Session by Duration Group <span class="ctag">Scatter</span></div>
+    <div class="chart-title">Post Workout Energy vs. Satisfaction <span class="ctag">Scatter</span></div>
     <canvas id="c_energyScatter"></canvas>
   </div>
 
   <div class="finding red">
-    <strong>Post-workout energy crashes with duration.</strong> Sessions over 90 minutes average just <strong>4.1/10 energy</strong> after — the lowest of any group. Students leaving a 90+ minute session feeling drained face an uphill battle for study, work, or daily life. The 45–90 min group preserves significantly more energy at <strong>5.7/10</strong>, representing a far better cost-to-benefit ratio.
+    <strong>Post workout energy crashes with duration.</strong> Sessions over 90 minutes average just <strong>4.1/10 energy</strong> after the lowest of any group. Students leaving a 90+ minute session feeling drained face an uphill battle for study, work, or daily life. The 45–90 min group preserves significantly more energy at <strong>5.7/10</strong>, representing a far better cost to benefit ratio.
   </div>
 </div>
 
@@ -683,15 +683,15 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="satisfaction">
   <div class="section-label" data-n="Q6 ·">Satisfaction With Workout</div>
   <h2 class="section-h2">Did It Feel Worth It?</h2>
-  <p class="section-sub">Satisfaction is the ultimate subjective verdict on a session. But does spending more time actually make lifters more satisfied — or does it just feel that way?</p>
+  <p class="section-sub">Satisfaction is the ultimate subjective verdict on a session. But does spending more time actually make lifters more satisfied or does it just feel that way?</p>
 
   <div class="chart-card">
-    <div class="chart-title">Satisfaction by Duration — Avg Score, High Rate &amp; Distribution <span class="ctag">Line</span></div>
+    <div class="chart-title">Satisfaction by Duration &amp; Distribution <span class="ctag">Line</span></div>
     <canvas id="c_satLine"></canvas>
   </div>
 
   <div class="finding">
-    <strong>90+ min sessions score highest on satisfaction (8.1/10)</strong>, but driven by a handful of extreme sessions (multiple respondents scored 10/10 after max-effort days). The <strong>45–90 min group is close behind at 7.5/10</strong> while requiring far less time and leaving more energy. When you factor in time cost, the 45–90 min group wins on <em>satisfaction per hour invested</em>.
+    <strong>90+ min sessions score highest on satisfaction (8.1/10)</strong>, but driven by a handful of extreme sessions (multiple respondents scored 10/10 after max effort days). The <strong>45–90 min group is close behind at 7.5/10</strong> while requiring far less time and leaving more energy. When you factor in time cost, the 45–90 min group wins on <em>satisfaction per hour invested</em>.
   </div>
 </div>
 
@@ -699,7 +699,7 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="rest">
   <div class="section-label" data-n="Q7 ·">Rest Time Between Sets</div>
   <h2 class="section-h2">How Much Time Was Spent Recovering?</h2>
-  <p class="section-sub">Rest intervals directly determine workout density. The more time spent resting, the less time spent training — and the longer the session needs to be to achieve the same volume.</p>
+  <p class="section-sub">Rest intervals directly determine workout density. The more time spent resting, the less time spent training and the longer the session needs to be to achieve the same volume.</p>
 
   <div class="chart-card">
     <div class="chart-title">Rest Interval Distribution <span class="ctag">Doughnut</span></div>
@@ -707,7 +707,7 @@ footer strong { color:var(--gold); }
   </div>
 
   <div class="finding blue">
-    The majority of lifters (56%) keep rest under 2 minutes, maintaining session density. <strong>Longer rest (4+ min) correlates with slightly higher satisfaction</strong> — likely because those sessions involve heavier compound movements where adequate rest between sets is necessary for performance quality.
+    The majority of lifters (56%) keep rest under 2 minutes, maintaining session density. <strong>Longer rest (4+ min) correlates with slightly higher satisfaction</strong> likely because those sessions involve heavier compound movements where adequate rest between sets is necessary for performance quality.
   </div>
 </div>
 
@@ -715,7 +715,7 @@ footer strong { color:var(--gold); }
 <div class="section-wrap" id="phone">
   <div class="section-label" data-n="Q8 ·">Phone Usage</div>
   <h2 class="section-h2">The Silent Session Inflator</h2>
-  <p class="section-sub">Phone time adds minutes without adding training value. It's a hidden variable that artificially extends session length — and the data shows its fingerprints.</p>
+  <p class="section-sub">Phone time adds minutes without adding training value. It's a hidden variable that artificially extends session length and the data shows its fingerprints.</p>
 
   <div class="chart-card">
     <div class="chart-title">Phone Usage Distribution &amp; Usage by Duration Group <span class="ctag">Line</span></div>
@@ -723,7 +723,7 @@ footer strong { color:var(--gold); }
   </div>
 
   <div class="finding red">
-    <strong>High phone use (4+ min) is concentrated in longer sessions.</strong> The stacked chart shows 90+ min sessions have the highest proportion of heavy phone users. Lifters using their phone less than 2 minutes consistently report more focused, satisfying sessions. <strong>A distracted 2-hour session is not more efficient than a focused 60-minute one.</strong>
+    <strong>High phone use (4+ min) is concentrated in longer sessions.</strong> The stacked chart shows 90+ min sessions have the highest proportion of heavy phone users. Lifters using their phone less than 2 minutes consistently report more focused, satisfying sessions. <strong>A distracted 2 hour session is not more efficient than a focused 60 minute one.</strong>
   </div>
 </div>
 
@@ -745,6 +745,9 @@ footer strong { color:var(--gold); }
   <!-- Proof grid — dynamic -->
   <div class="proof-grid" id="proofGrid"></div>
 
+  <!-- Composite finding blurb — dynamic -->
+  <p class="section-sub" id="compositeFinding" style="margin-top:2rem;"></p>
+
 
 
 </div>
@@ -758,10 +761,9 @@ footer strong { color:var(--gold); }
 
 <script>
 // ═══════════════════ GOOGLE SHEETS LIVE DATA ══════════════════════════════════
-const SHEET_ID  = '1yqv8IaiJL_qeWV3jQzz-oPJLuLrHr2OnYQZbVlZC5mE';
-// Direct URL (works when hosted on a server)
-const SHEET_CSV_DIRECT = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
-// CORS proxy (works when opening as a local file)
+// Published CSV URL (via File → Share → Publish to web → CSV)
+const SHEET_CSV_DIRECT = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRPf-oHuvyN6rfROzfRdjpQ89u8xmjcYYzbOIAHc24TiVq90uGWgSdSurNXajXxeU0QKeS-oo8GVFt9/pub?output=csv';
+// CORS proxy fallback (for local file opening)
 const CORS_PROXY = 'https://corsproxy.io/?';
 const SHEET_CSV = CORS_PROXY + encodeURIComponent(SHEET_CSV_DIRECT);
 
@@ -902,21 +904,50 @@ function parseScale(v) {
 
 async function fetchSheetData() {
   setStatus('loading', 'Fetching sheet…');
+
+  // Try direct published CSV first, fall back to CORS proxy
+  async function tryFetch(url) {
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
+  }
+
+  function parseCSV(text) {
+    const lines = text.trim().split('\n');
+    const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+    return lines.slice(1).map(line => {
+      // Handle quoted fields with commas inside
+      const vals = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; }
+        else if (ch === ',' && !inQ) { vals.push(cur.trim()); cur = ''; }
+        else { cur += ch; }
+      }
+      vals.push(cur.trim());
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, ''));
+      return obj;
+    }).filter(r => Object.values(r).some(v => v));
+  }
+
   try {
-    const res = await fetch(SHEETBEST_API + '?_=' + Date.now());
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = await res.json();
-    if (!rows.length) throw new Error('Empty response');
+    let text;
+    try {
+      console.log('Trying direct CSV:', SHEET_CSV_DIRECT);
+      text = await tryFetch(SHEET_CSV_DIRECT);
+      console.log('Direct CSV success, length:', text.length);
+    } catch(e) {
+      console.warn('Direct CSV failed:', e.message, '— trying CORS proxy');
+      text = await tryFetch(SHEET_CSV);
+      console.log('CORS proxy success, length:', text.length);
+    }
 
+    const cleanRows = parseCSV(text);
+    if (!cleanRows.length) throw new Error('Empty CSV');
 
-    // Strip trailing/leading spaces from all keys in every row
-    const cleanRows = rows.map(r => {
-      const clean = {};
-      Object.keys(r).forEach(k => clean[k.trim()] = typeof r[k] === 'string' ? r[k].trim() : r[k]);
-      return clean;
-    }).filter(r => r['Full Name'] || Object.values(r).some(v => v)); // drop fully empty rows
-
-    // Flexible column finder — matches by keywords so exact column names don't matter
+    // Flexible column finder
     const keys = Object.keys(cleanRows[0]);
     function col(...words) {
       return keys.find(k => words.every(w => k.toLowerCase().includes(w.toLowerCase()))) || null;
@@ -933,20 +964,17 @@ async function fetchSheetData() {
       phone:  col('phone'),
     };
 
-    const parsed = cleanRows.map((r, i) => {
-      const mapped = {
-        name:   r[COL.name] || '',
-        dur:    normalizeDur(r[COL.dur]),
-        type:   normalizeType(r[COL.type]),
-        sets:   normalizeSets(r[COL.sets]),
-        rpe:    parseScale(r[COL.rpe]),
-        energy: parseScale(r[COL.energy]),
-        sat:    parseScale(r[COL.sat]),
-        rest:   normalizeRest(r[COL.rest]),
-        phone:  normalizeRest(r[COL.phone]),
-      };
-      return mapped;
-    }).filter(r => r.dur && r.type && r.sets && r.rest && r.phone);
+    const parsed = cleanRows.map(r => ({
+      name:   r[COL.name] || '',
+      dur:    normalizeDur(r[COL.dur]),
+      type:   normalizeType(r[COL.type]),
+      sets:   normalizeSets(r[COL.sets]),
+      rpe:    parseScale(r[COL.rpe]),
+      energy: parseScale(r[COL.energy]),
+      sat:    parseScale(r[COL.sat]),
+      rest:   normalizeRest(r[COL.rest]),
+      phone:  normalizeRest(r[COL.phone]),
+    })).filter(r => r.dur && r.type && r.sets && r.rest && r.phone);
 
     if (!parsed.length) throw new Error('No valid rows after normalizing');
 
@@ -959,6 +987,7 @@ async function fetchSheetData() {
 
     rebuildAllCharts();
   } catch (err) {
+    console.error('fetchSheetData failed entirely:', err);
     setStatus('error', 'Update failed — using cached data');
     if (!D.length) useFallbackData();
   }
@@ -1027,23 +1056,25 @@ function eff(d){ return (SMID[d.sets]*d.rpe)/DMINS[d.dur]*10; }
 
 // Chart defaults — dark theme
 const CA = {
-  x:{ticks:{color:'#555555',font:{family:"'Share Tech Mono', monospace",size:9}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.06)'}},
-  y:{ticks:{color:'#555555',font:{family:"'Share Tech Mono', monospace",size:9}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.06)'}}
+  x:{ticks:{color:'#888888',font:{family:"'Share Tech Mono', monospace",size:13}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.06)'}},
+  y:{ticks:{color:'#888888',font:{family:"'Share Tech Mono', monospace",size:13}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.06)'}}
 };
-const CL = {labels:{color:'#555555',font:{family:"'Share Tech Mono', monospace",size:9},boxWidth:8,padding:10}};
+const CL = {labels:{color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13},boxWidth:10,padding:14}};
 const TT = {
   backgroundColor:'#1c1c1c',
   borderColor:'rgba(212,160,23,0.3)',borderWidth:1,
-  titleColor:'#d4a017',bodyColor:'#888888',
-  titleFont:{family:"'Share Tech Mono', monospace",size:10},
-  bodyFont:{family:"'Share Tech Mono', monospace",size:9}
+  titleColor:'#d4a017',bodyColor:'#cccccc',
+  titleFont:{family:"'Share Tech Mono', monospace",size:14},
+  bodyFont:{family:"'Share Tech Mono', monospace",size:13},
+  padding:12
 };
 const TT_DARK = {
   backgroundColor:'rgba(28,28,28,0.98)',
   borderColor:'rgba(212,160,23,0.3)',borderWidth:1,
-  titleColor:'#f0b429',bodyColor:'#888888',
-  titleFont:{family:"'Share Tech Mono', monospace",size:10},
-  bodyFont:{family:"'Share Tech Mono', monospace",size:9}
+  titleColor:'#f0b429',bodyColor:'#cccccc',
+  titleFont:{family:"'Share Tech Mono', monospace",size:14},
+  bodyFont:{family:"'Share Tech Mono', monospace",size:13},
+  padding:12
 };
 
 // ── Chart registry — destroy before recreating so hourly refresh doesn't stack ──
@@ -1076,8 +1107,8 @@ function buildDuration(){
     labels:DURS.map(d=>DLBL[d]),
     datasets:[{data:counts,backgroundColor:DCOLS.map(c=>c+'66'),borderColor:DCOLS,borderWidth:1.5}]
   },{scales:{
-    x:{...CA.x,title:{display:true,text:'Workout Duration',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10},padding:{top:8}}},
-    y:{...CA.y,beginAtZero:true,ticks:{...CA.y.ticks,stepSize:1},title:{display:true,text:'Number of Sessions',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10},padding:{bottom:8}}}
+    x:{...CA.x,title:{display:true,text:'Workout Duration',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13},padding:{top:8}}},
+    y:{...CA.y,beginAtZero:true,ticks:{...CA.y.ticks,stepSize:1},title:{display:true,text:'Number of Sessions',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13},padding:{bottom:8}}}
   },plugins:{legend:{display:false},tooltip:TT}});
 }
 
@@ -1085,38 +1116,46 @@ function buildDuration(){
 function buildType(){
   const counts = TYPES.map(t=>D.filter(d=>d.type===t).length);
   const sats   = TYPES.map(t=>{ const gg=D.filter(d=>d.type===t); return gg.length?r1(avg(gg.map(d=>d.sat))):0; });
+  const colors = TYPES.map(t=>TCOL[t]+'99');
+  const borders = TYPES.map(t=>TCOL[t]);
 
-  mk('c_typeLine','line',{
-    labels:TYPES,
+  mk('c_typeLine','bar',{
+    labels: TYPES,
     datasets:[
       {
         label:'Number of Sessions',
-        data:counts,
-        borderColor:'#d4a017',
-        backgroundColor:'rgba(212,160,23,0.08)',
-        pointBackgroundColor:'#d4a017',
-        pointBorderColor:'#d4a017',
-        pointRadius:6, pointHoverRadius:9,
-        borderWidth:2, tension:0.35, fill:true,
+        data: counts,
+        backgroundColor: colors,
+        borderColor: borders,
+        borderWidth: 1.5,
         yAxisID:'y1'
       },
       {
         label:'Avg Satisfaction (1–10)',
-        data:sats,
-        borderColor:'#00897b',
-        backgroundColor:'rgba(0,137,123,0.08)',
-        pointBackgroundColor:'#00897b',
-        pointBorderColor:'#00897b',
-        pointRadius:6, pointHoverRadius:9,
-        borderWidth:2, tension:0.35, fill:true,
-        yAxisID:'y2'
+        data: sats,
+        backgroundColor: borders.map(c=>c+'44'),
+        borderColor: borders,
+        borderWidth: 1.5,
+        borderDash:[4,3],
+        yAxisID:'y2',
+        type:'line',
+        pointBackgroundColor: borders,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        tension: 0.35,
+        fill: false,
       }
     ]
   },{
     scales:{
-      x:{...CA.x,title:{display:true,text:'Workout Type',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}},
-      y1:{...CA.y,beginAtZero:true,position:'left',title:{display:true,text:'Sessions',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:10}},ticks:{...CA.y.ticks,color:'#d4a017'}},
-      y2:{...CA.y,min:0,max:10,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'Avg Satisfaction',color:'#00897b',font:{family:"'Share Tech Mono', monospace",size:10}},ticks:{...CA.y.ticks,color:'#00897b'}}
+      x:{...CA.x, title:{display:true,text:'Workout Type',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}}},
+      y1:{...CA.y, beginAtZero:true, position:'left',
+        title:{display:true,text:'Number of Sessions',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}}
+      },
+      y2:{...CA.y, min:0, max:10, position:'right', grid:{drawOnChartArea:false},
+        title:{display:true,text:'Avg Satisfaction',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}},
+        ticks:{...CA.y.ticks, callback:v=>v+'/10'}
+      }
     },
     plugins:{
       legend:{position:'bottom',labels:{...CL.labels,color:'#888'}},
@@ -1147,13 +1186,13 @@ function buildSets(){
     scales:{
       x:{...CA.x,
         stacked:true,
-        title:{display:true,text:'Workout Duration',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}
+        title:{display:true,text:'Workout Duration',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}}
       },
       y:{...CA.y,
         stacked:true,
         beginAtZero:true,
         ticks:{...CA.y.ticks,stepSize:1},
-        title:{display:true,text:'Number of Respondents',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}
+        title:{display:true,text:'Number of Respondents',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}}
       }
     },
     plugins:{
@@ -1165,45 +1204,152 @@ function buildSets(){
 
 // Q4 RPE
 function buildRPE(){
-  // Group by duration so colours match the duration bar chart
   const byDur = {};
   D.forEach(d=>{ if(!byDur[d.dur]) byDur[d.dur]=[]; byDur[d.dur].push({x:d.rpe, y:d.sat, name:d.name}); });
+
+  // Linear regression over all points
+  function linReg(pts){
+    const n=pts.length; if(n<2) return null;
+    const mx=pts.reduce((s,p)=>s+p.x,0)/n, my=pts.reduce((s,p)=>s+p.y,0)/n;
+    const num=pts.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0);
+    const den=pts.reduce((s,p)=>s+(p.x-mx)**2,0);
+    if(!den) return null;
+    const m=num/den, b=my-m*mx;
+    const xs=pts.map(p=>p.x);
+    const x1=Math.min(...xs), x2=Math.max(...xs);
+    return [{x:x1,y:Math.round((m*x1+b)*10)/10},{x:x2,y:Math.round((m*x2+b)*10)/10}];
+  }
+
+  const allPts = D.map(d=>({x:d.rpe,y:d.sat}));
+  const trendPts = linReg(allPts);
+
   mk('c_rpeScatter','scatter',{
-    datasets: DURS.filter(dur=>byDur[dur]).map((dur,i)=>({
-      label: DLBL[dur],
-      data: byDur[dur],
-      backgroundColor: DCOLS[DURS.indexOf(dur)]+'cc',
-      pointRadius: 6,
-      pointHoverRadius: 9,
-    }))
+    datasets: [
+      ...DURS.filter(dur=>byDur[dur]).map((dur,i)=>({
+        label: DLBL[dur],
+        data: byDur[dur],
+        backgroundColor: DCOLS[DURS.indexOf(dur)]+'cc',
+        pointRadius: 6,
+        pointHoverRadius: 9,
+      })),
+      ...(trendPts ? [{
+        label: 'Trend Line',
+        data: trendPts,
+        type: 'line',
+        borderColor: 'rgba(255,255,255,0.35)',
+        borderWidth: 2,
+        borderDash: [6,4],
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        hitRadius: 20,
+        fill: false,
+        tension: 0,
+      }] : [])
+    ]
   },{scales:{
-    x:{...CA.x,title:{display:true,text:'RPE (Rate of Perceived Exertion)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11},
-    y:{...CA.y,title:{display:true,text:'Satisfaction (1–10)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11}
+    x:{...CA.x,title:{display:true,text:'RPE (Rate of Perceived Exertion)',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}},min:0,max:11},
+    y:{...CA.y,title:{display:true,text:'Satisfaction (1–10)',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}},min:0,max:11}
   },plugins:{
     legend:{position:'bottom',labels:{...CL.labels}},
-    tooltip:{...TT,callbacks:{label:c=>`RPE ${c.raw.x} · Satisfaction ${c.raw.y}`}}
+    tooltip:{...TT,callbacks:{
+      label:c=>{
+        if(c.dataset.label==='Trend Line'){
+          const pts=c.dataset.data;
+          const rising=pts[1].y>pts[0].y;
+          const slope=Math.abs(Math.round((pts[1].y-pts[0].y)*10)/10);
+          if(rising) return [
+            'As RPE (effort) increases, satisfaction tends to rise.',
+            `Slope: +${slope} satisfaction pts across the RPE range.`,
+            'Harder sessions generally feel more rewarding.'
+          ];
+          return [
+            'As RPE (effort) increases, satisfaction tends to drop.',
+            `Slope: \u2212${slope} satisfaction pts across the RPE range.`,
+            'Overexertion may be reducing enjoyment of sessions.'
+          ];
+        }
+        return `RPE ${c.raw.x} \u00b7 Satisfaction ${c.raw.y}`;
+      },
+      title:c=>{
+        if(c[0]&&c[0].dataset.label==='Trend Line') return 'Linear Trend \u2014 RPE vs Satisfaction';
+        return c[0]?c[0].dataset.label:'';
+      }
+    }}
   }});
 }
 
 // Q5 ENERGY
 function buildEnergy(){
-  // Group by duration group, coloured to match duration bar chart
   const byDur = {};
   D.forEach(d=>{ if(!byDur[d.dur]) byDur[d.dur]=[]; byDur[d.dur].push({x:d.energy, y:d.sat, name:d.name}); });
+
+  function linReg(pts){
+    const n=pts.length; if(n<2) return null;
+    const mx=pts.reduce((s,p)=>s+p.x,0)/n, my=pts.reduce((s,p)=>s+p.y,0)/n;
+    const num=pts.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0);
+    const den=pts.reduce((s,p)=>s+(p.x-mx)**2,0);
+    if(!den) return null;
+    const m=num/den, b=my-m*mx;
+    const xs=pts.map(p=>p.x);
+    const x1=Math.min(...xs), x2=Math.max(...xs);
+    return [{x:x1,y:Math.round((m*x1+b)*10)/10},{x:x2,y:Math.round((m*x2+b)*10)/10}];
+  }
+
+  const allPts = D.map(d=>({x:d.energy,y:d.sat}));
+  const trendPts = linReg(allPts);
+
   mk('c_energyScatter','scatter',{
-    datasets: DURS.filter(dur=>byDur[dur]).map(dur=>({
-      label: DLBL[dur],
-      data: byDur[dur],
-      backgroundColor: DCOLS[DURS.indexOf(dur)]+'cc',
-      pointRadius: 6,
-      pointHoverRadius: 9,
-    }))
+    datasets: [
+      ...DURS.filter(dur=>byDur[dur]).map(dur=>({
+        label: DLBL[dur],
+        data: byDur[dur],
+        backgroundColor: DCOLS[DURS.indexOf(dur)]+'cc',
+        pointRadius: 6,
+        pointHoverRadius: 9,
+      })),
+      ...(trendPts ? [{
+        label: 'Trend Line',
+        data: trendPts,
+        type: 'line',
+        borderColor: 'rgba(255,255,255,0.35)',
+        borderWidth: 2,
+        borderDash: [6,4],
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        hitRadius: 20,
+        fill: false,
+        tension: 0,
+      }] : [])
+    ]
   },{scales:{
-    x:{...CA.x,title:{display:true,text:'Post-Workout Energy (1–10)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11},
-    y:{...CA.y,title:{display:true,text:'Satisfaction (1–10)',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}},min:0,max:11}
+    x:{...CA.x,title:{display:true,text:'Post Workout Energy (1–10)',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}},min:0,max:11},
+    y:{...CA.y,title:{display:true,text:'Satisfaction (1–10)',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}},min:0,max:11}
   },plugins:{
     legend:{position:'bottom',labels:{...CL.labels}},
-    tooltip:{...TT,callbacks:{label:c=>`Energy ${c.raw.x} · Satisfaction ${c.raw.y}`}}
+    tooltip:{...TT,callbacks:{
+      label:c=>{
+        if(c.dataset.label==='Trend Line'){
+          const pts=c.dataset.data;
+          const rising=pts[1].y>pts[0].y;
+          const slope=Math.abs(Math.round((pts[1].y-pts[0].y)*10)/10);
+          if(rising) return [
+            'Higher post-workout energy links to higher satisfaction.',
+            `Slope: +${slope} satisfaction pts across the energy range.`,
+            'Leaving the gym feeling good predicts a better session rating.'
+          ];
+          return [
+            'Higher post-workout energy links to lower satisfaction.',
+            `Slope: \u2212${slope} satisfaction pts across the energy range.`,
+            'Those with more energy may feel the session was not intense enough.'
+          ];
+        }
+        return `Energy ${c.raw.x} \u00b7 Satisfaction ${c.raw.y}`;
+      },
+      title:c=>{
+        if(c[0]&&c[0].dataset.label==='Trend Line') return 'Linear Trend \u2014 Energy vs Satisfaction';
+        return c[0]?c[0].dataset.label:'';
+      }
+    }}
   }});
 }
 
@@ -1240,7 +1386,7 @@ function buildSat(){
         yAxisID:'y2'
       },
       {
-        label:'Avg Post-Workout Energy (1–10)',
+        label:'Avg Post Workout Energy (1–10)',
         data: avgE,
         borderColor:'#e53935',
         backgroundColor:'rgba(229,57,53,0.05)',
@@ -1254,13 +1400,13 @@ function buildSat(){
     ]
   },{
     scales:{
-      x:{...CA.x,title:{display:true,text:'Workout Duration',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}},
+      x:{...CA.x,title:{display:true,text:'Workout Duration',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}}},
       y1:{...CA.y, min:0, max:10, position:'left',
-        title:{display:true,text:'Score (1–10)',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:10}},
+        title:{display:true,text:'Score (1–10)',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:13}},
         ticks:{...CA.y.ticks,color:'#d4a017'}
       },
       y2:{...CA.y, min:0, max:100, position:'right', grid:{drawOnChartArea:false},
-        title:{display:true,text:'High Sat Rate (%)',color:'#00897b',font:{family:"'Share Tech Mono', monospace",size:10}},
+        title:{display:true,text:'High Sat Rate (%)',color:'#00897b',font:{family:"'Share Tech Mono', monospace",size:13}},
         ticks:{...CA.y.ticks,color:'#00897b',callback:v=>v+'%'}
       }
     },
@@ -1297,13 +1443,13 @@ function buildPhone(){
   mk('c_phoneLine','line',{
     labels: pLbl,
     datasets:[
-      // Overall distribution — gold, left axis
+      // Overall distribution — cyan, left axis
       {
         label:'All Sessions',
         data: PC,
-        borderColor:'#d4a017',
-        backgroundColor:'rgba(212,160,23,0.08)',
-        pointBackgroundColor:'#d4a017',
+        borderColor:'#00bcd4',
+        backgroundColor:'rgba(0,188,212,0.08)',
+        pointBackgroundColor:'#00bcd4',
         pointRadius:6, pointHoverRadius:9,
         borderWidth:3, tension:0.35, fill:true,
         yAxisID:'y1'
@@ -1323,13 +1469,13 @@ function buildPhone(){
     ]
   },{
     scales:{
-      x:{...CA.x, title:{display:true,text:'Phone Usage During Session',color:'#555',font:{family:"'Share Tech Mono', monospace",size:10}}},
+      x:{...CA.x, title:{display:true,text:'Phone Usage During Session',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}}},
       y1:{...CA.y, beginAtZero:true, position:'left',
-        title:{display:true,text:'All Sessions (count)',color:'#d4a017',font:{family:"'Share Tech Mono', monospace",size:10}},
-        ticks:{...CA.y.ticks,color:'#d4a017',stepSize:1}
+        title:{display:true,text:'All Sessions (count)',color:'#aaaaaa',font:{family:"'Share Tech Mono', monospace",size:13}},
+        ticks:{...CA.y.ticks,stepSize:1}
       },
       y2:{...CA.y, beginAtZero:true, position:'right', grid:{drawOnChartArea:false},
-        title:{display:true,text:'Sessions per Duration Group',color:'#888',font:{family:"'Share Tech Mono', monospace",size:10}},
+        title:{display:true,text:'Sessions per Duration Group',color:'#888',font:{family:"'Share Tech Mono', monospace",size:13}},
         ticks:{...CA.y.ticks,stepSize:1}
       }
     },
@@ -1395,7 +1541,7 @@ function buildConclusion(){
   el('conclusionTime').textContent    = winLbl.replace(' Min','');
   el('conclusionHeading').textContent = `Why ${winLbl} Wins`;
   el('conclusionSub').textContent     =
-    `Across every metric measured in this study — volume, intensity, satisfaction, and post-workout energy — the ${winLbl} session consistently delivers the best return on time invested.`;
+    `Across every metric measured in this study volume, intensity, satisfaction, and post workout energy the ${winLbl} session consistently delivers the best return on time invested.`;
 
   // ── Proof grid ────────────────────────────────────────────────────────────
   // Find second-best for comparison text
@@ -1410,17 +1556,17 @@ function buildConclusion(){
     <div class="proof-cell">
       <div class="pn">${winner.rpe} RPE</div>
       <div class="pt">Training Intensity</div>
-      <div class="pd">High intensity maintained throughout the session — a strong effort-to-time ratio.</div>
+      <div class="pd">High intensity maintained throughout the session a strong effort to time ratio.</div>
     </div>
     <div class="proof-cell">
       <div class="pn">${winner.energy} / 10</div>
-      <div class="pt">Post-Workout Energy</div>
-      <div class="pd">${runner ? `Higher than ${DLBL[runner.dur]} (${runner.energy}/10). Students leave with energy to study, socialise, and recover.` : 'Best post-workout energy retention of any group.'}</div>
+      <div class="pt">Post Workout Energy</div>
+      <div class="pd">${runner ? `Higher than ${DLBL[runner.dur]} (${runner.energy}/10). Students leave with energy to study, socialise, and recover.` : 'Best post workout energy retention of any group.'}</div>
     </div>
     <div class="proof-cell">
       <div class="pn">${winner.sets}</div>
       <div class="pt">Avg Sets Per Session</div>
-      <div class="pd">Strong training volume — proving this duration is spent actually training, not resting or scrolling.</div>
+      <div class="pd">Strong training volume proving this duration is spent actually training, not resting or scrolling.</div>
     </div>
     <div class="proof-cell">
       <div class="pn">${winPct}%</div>
@@ -1435,7 +1581,7 @@ function buildConclusion(){
 
   // ── Composite finding blurb ───────────────────────────────────────────────
   document.getElementById('compositeFinding').innerHTML =
-    `The <strong style="color:var(--gold2)">${winLbl} window</strong> achieves the highest composite efficiency score of <strong style="color:var(--gold2)">${winner.composite}</strong> — factoring satisfaction (40%), energy retention (25%), RPE intensity (20%), and volume (15%). It's not just the most common choice; it's the most <em>rational</em> one.`;
+    `The <strong style="color:var(--gold2)">${winLbl} window</strong> achieves the highest composite efficiency score of <strong style="color:var(--gold2)">${winner.composite}</strong> factoring satisfaction (40%), energy retention (25%), RPE intensity (20%), and volume (15%). It's not just the most common choice; it's the most <em>rational</em> one.`;
 
 }
 
@@ -1447,9 +1593,9 @@ function rebuildAllCharts() {
   buildEnergy(); buildSat(); buildRest(); buildPhone(); buildConclusion();
 }
 
-// ═══════════════════ INIT: fetch now, refresh every hour ════════════════════
+// ═══════════════════ INIT: fetch now, refresh every 5 minutes ═══════════════
 fetchSheetData();
-setInterval(fetchSheetData, 24 * 60 * 60 * 1000);
+setInterval(fetchSheetData, 5 * 60 * 1000);
 
 // ── SCROLL REVEAL ────────────────────────────────────────────────────────────
 function tagForReveal(selector, srClass, stagger=false) {
